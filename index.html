@@ -361,7 +361,7 @@ footer{border-top:1px solid var(--line); padding:26px 0; text-align:center; colo
 
 <section id="featured">
   <div class="wrap">
-    <h2 class="sec-title" data-i18n="feat_title">عروض وايت فرايداي 🔥</h2>
+    <h2 class="sec-title" data-i18n="feat_title">عروض الكومبو 🔥</h2>
     <p class="sec-sub" data-i18n="feat_sub">الكومبوهات الأكثر طلبًا - لفترة محدودة</p>
     <div class="feat-grid" id="featGrid"></div>
   </div>
@@ -470,8 +470,8 @@ const CONFIG = {
   bot: "https://kimoelkot7-art.github.io/ml-assistant/bot/",
   catalog: "https://kimoelkot7-art.github.io/ml-assistant/bot/catalog.json",
   imgBase: "https://kimoelkot7-art.github.io/ml-assistant/bot/",
-  bannerAr: "خصم 15% على أي أوردر فوق 500 جنيه 🔥 عروض White Friday شغالة دلوقتي ⏰",
-  bannerEn: "15% off any order over 500 EGP 🔥 White Friday deals running now ⏰",
+  bannerAr: "خصم 15% على أي أوردر فوق 500 جنيه 🔥",
+  bannerEn: "15% off any order over 500 EGP 🔥",
   wallets: [
     {nameAr:"فودافون كاش", nameEn:"Vodafone Cash", num:"01060030787"},
     {nameAr:"اتصالات كاش", nameEn:"Etisalat Cash", num:"01150617769"},
@@ -489,7 +489,7 @@ const I18N = {
     hero_title:"لمستك في كل قطعة",
     hero_sub:"سلاسل، خواتم، أساور، ساعات وكومبوهات مختارة بعناية. شوف اللي يعجبك واطلبه واتساب في ثانية.",
     cta_shop:"تسوق دلوقتي", cta_bot:"كلم المساعد الذكي 🤖",
-    feat_title:"عروض وايت فرايداي 🔥", feat_sub:"الكومبوهات الأكثر طلبًا - لفترة محدودة",
+    feat_title:"عروض الكومبو 🔥", feat_sub:"الكومبوهات الأكثر طلبًا - لفترة محدودة",
     prod_title:"المنتجات", prod_sub:"اختار اللي يعجبك واطلبه واتساب على طول",
     men_soon:"تشكيلة الرجالي في الطريق - قريبًا جدًا",
     about_title:"حكاية M&L",
@@ -529,7 +529,7 @@ const I18N = {
     hero_title:"Your touch in every piece",
     hero_sub:"Necklaces, rings, bracelets, watches and combos, picked with care. Find what you love and order it on WhatsApp in seconds.",
     cta_shop:"Shop Now", cta_bot:"Ask our smart assistant 🤖",
-    feat_title:"White Friday Deals 🔥", feat_sub:"Most-wanted combos - limited time",
+    feat_title:"Combo Deals 🔥", feat_sub:"Most-wanted combos - limited time",
     prod_title:"Products", prod_sub:"Pick what you like and order it straight on WhatsApp",
     men_soon:"Men's collection is on its way - very soon",
     about_title:"The M&L Story",
@@ -649,7 +649,7 @@ function cardHTML(card, idx, featured){
   const imgs = card.imgs.map((im,i)=>`<img src="${CONFIG.imgBase}${im}" alt="${t}" loading="lazy" style="${i? 'display:none;':''}">`).join('');
   const dots = card.imgs.length>1
     ? `<div class="dots">${card.imgs.map((_,i)=>`<i class="${i?'':'on'}" data-card="${idx}" data-img="${i}"></i>`).join('')}</div>` : '';
-  const badge = featured ? `<span class="feat-badge">${T().feat_badge} 🔥</span>` : '';
+  const badge = '';
   return `
   <div class="card">
     ${badge}
