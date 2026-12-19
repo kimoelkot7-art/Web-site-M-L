@@ -1,180 +1,30 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#100e14">
-<meta name="robots" content="noindex">
-<title>M&amp;L | إكسسوارات</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --noir:#100e14; --noir-2:#181522; --card:#1d1929;
-  --ivory:#f5efe4; --ivory-2:#cfc6b4;
-  --amber:#eca134; --amber-deep:#c77f1a;
-  --line:rgba(236,161,52,.18);
-}
-*{box-sizing:border-box; margin:0; padding:0;}
-body{
-  background:var(--noir); color:var(--ivory);
-  font-family:'Tajawal',sans-serif; line-height:1.8;
-  min-height:100dvh; display:flex; flex-direction:column;
-  overflow-x:hidden;
-}
-h1{font-family:'El Messiri',serif;}
-a{color:inherit; text-decoration:none;}
-header{
-  border-bottom:1px solid var(--line);
-  background:rgba(16,14,20,.92);
-}
-.header-in{
-  max-width:760px; margin:0 auto; padding:0 20px;
-  height:60px; display:flex; align-items:center; justify-content:space-between;
-}
-.logo{font-family:'El Messiri',serif; font-size:24px; font-weight:700; letter-spacing:1px;}
-.logo .amp{color:var(--amber);}
-.lang-btn{
-  border:1.5px solid var(--line); border-radius:999px; padding:6px 16px;
-  font-size:13px; font-weight:700; font-family:inherit; color:var(--ivory);
-  background:none; cursor:pointer; transition:.2s;
-}
-.lang-btn:hover{border-color:var(--amber); color:var(--amber);}
-main{
-  flex:1; display:flex; align-items:center; justify-content:center;
-  padding:36px 20px 48px;
-}
-.card{
-  width:100%; max-width:520px; text-align:center;
-  background:linear-gradient(180deg,var(--card),var(--noir-2));
-  border:1px solid var(--line); border-radius:22px;
-  padding:38px 24px 32px;
-  box-shadow:0 30px 70px -40px rgba(236,161,52,.45);
-}
-.kicker{
-  letter-spacing:4px; font-size:11px; font-weight:700; color:var(--amber);
-  margin-bottom:14px;
-}
-h1{font-size:clamp(26px,7vw,38px); line-height:1.35; font-weight:700;}
-h1 .gold{color:var(--amber);}
-.sub{margin:14px auto 26px; color:var(--ivory-2); font-size:16px; max-width:420px;}
-.btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:10px;
-  width:100%; max-width:360px; padding:15px 26px; border-radius:999px;
-  background:linear-gradient(135deg,var(--amber),var(--amber-deep));
-  color:#1a1206; font-weight:800; font-size:17px;
-  box-shadow:0 16px 34px -16px rgba(236,161,52,.75);
-  transition:transform .15s, filter .15s;
-}
-.btn:hover{transform:translateY(-1px); filter:brightness(1.06);}
-.btn svg{flex:none;}
-.note{margin-top:16px; font-size:13px; color:var(--ivory-2); opacity:.9;}
-.note b{color:var(--amber); font-weight:800;}
-footer{
-  border-top:1px solid var(--line); padding:16px 20px 22px; text-align:center;
-  font-size:12px; color:var(--ivory-2); opacity:.75;
-}
-@media(max-width:420px){
-  .card{padding:30px 18px 26px; border-radius:18px;}
-  .sub{font-size:15px;}
-}
-</style>
-</head>
-<body>
-<header>
-  <div class="header-in">
-    <span class="logo">M<span class="amp">&amp;</span>L</span>
-    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to English">EN</button>
-  </div>
-</header>
-
-<main>
-  <div class="card">
-    <p class="kicker" data-i18n="kicker">المتجر القديم</p>
-    <h1><span data-i18n="h1a">المتجر ده قفل،</span><br><span class="gold" data-i18n="h1b">والجديد شغال</span></h1>
-    <p class="sub" data-i18n="sub">التشكيلة كلها بقت على الموقع الجديد: المنتجات، الأسعار، والطلب على واتساب.</p>
-    <a class="btn" id="goBtn" href="https://is.gd/mlacc">
-      <span data-i18n="btn">روح للمتجر الجديد</span>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-    </a>
-    <p class="note"><span data-i18n="noteA">المتجر اتنقل — هنحوّلك على الموقع الجديد تلقائيًا خلال</span> <b id="secs">3</b> <span data-i18n="noteB">ثواني</span></p>
-  </div>
-</main>
-
-<footer>M&amp;L Accessories</footer>
-
-<script>
-(function(){
-  var NEW_SHOP = 'https://is.gd/mlacc';
-  var T = {
-    ar: {
-      title: 'M&L | إكسسوارات',
-      kicker: 'المتجر القديم',
-      h1a: 'المتجر ده قفل،',
-      h1b: 'والجديد شغال',
-      sub: 'التشكيلة كلها بقت على الموقع الجديد: المنتجات، الأسعار، والطلب على واتساب.',
-      btn: 'روح للمتجر الجديد',
-      noteA: 'المتجر اتنقل — هنحوّلك على الموقع الجديد تلقائيًا خلال',
-      noteB: 'ثواني',
-      toggle: 'EN',
-      toggleAria: 'Switch to English'
-    },
-    en: {
-      title: 'M&L | Accessories',
-      kicker: 'THE OLD SHOP',
-      h1a: 'This shop is closed,',
-      h1b: 'the new one is open',
-      sub: 'The whole collection now lives on the new site: products, prices and WhatsApp ordering.',
-      btn: 'Go to the new shop',
-      noteA: 'The shop has moved — taking you to the new site in',
-      noteB: 'seconds',
-      toggle: 'ع',
-      toggleAria: 'التبديل للعربية'
-    }
-  };
-
-  var lang = 'ar';
-  var secsEl = document.getElementById('secs');
-  var btn = document.getElementById('langBtn');
-  var left = 3;
-  var timer;
-
-  function apply(l){
-    lang = l;
-    var d = T[l];
-    document.documentElement.lang = l;
-    document.documentElement.dir = (l === 'en' ? 'ltr' : 'rtl');
-    document.title = d.title;
-    var nodes = document.querySelectorAll('[data-i18n]');
-    for (var i = 0; i < nodes.length; i++) {
-      var k = nodes[i].getAttribute('data-i18n');
-      if (d[k]) nodes[i].textContent = d[k];
-    }
-    btn.textContent = d.toggle;
-    btn.setAttribute('aria-label', d.toggleAria);
-    try { localStorage.setItem('ml_closed_lang', l); } catch (e) {}
-  }
-
-  function tick(){
-    left -= 1;
-    secsEl.textContent = String(left > 0 ? left : 0);
-    if (left <= 0) {
-      clearInterval(timer);
-      window.location.replace(NEW_SHOP);
-    }
-  }
-
-  btn.addEventListener('click', function(){
-    apply(lang === 'ar' ? 'en' : 'ar');
-  });
-
-  var saved = null;
-  try { saved = localStorage.getItem('ml_closed_lang'); } catch (e) {}
-  apply(saved === 'en' ? 'en' : 'ar');
-  secsEl.textContent = '3';
-  timer = setInterval(tick, 1000);
-})();
-</script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#100E14" />
+    <meta
+      name="description"
+      content="M&amp;L - إكسسوارات مختارة بعناية: سلاسل، خواتم، أساور، ساعات وكومبوهات. اطلب واتساب في ثانية."
+    />
+    <title>M&amp;L | إكسسوارات مختارة بعناية</title>
+    <script>
+      // Apply the saved language before first paint so English visitors never see a flash of RTL.
+      try {
+        if (localStorage.getItem('ml_lang') === 'en') {
+          document.documentElement.lang = 'en';
+          document.documentElement.dir = 'ltr';
+        }
+      } catch (e) {
+        /* storage blocked — the app falls back to Arabic */
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-D1ky6Q50.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DjYDaNf8.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>
