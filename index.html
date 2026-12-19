@@ -1,959 +1,180 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M&L | إكسسوارات</title>
-<meta name="description" content="M&L - إكسسوارات مختارة بعناية: سلاسل، خواتم، أساور، ساعات وكومبوهات. اطلب واتساب في ثانية.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="M&L">
-<meta property="og:title" content="M&L | إكسسوارات مختارة بعناية">
-<meta property="og:description" content="سلاسل، خواتم، أساور، ساعات وكومبوهات - اطلب واتساب في ثانية، دفع عند الاستلام.">
-<meta property="og:url" content="https://is.gd/mlstore">
-<meta property="og:image" content="https://kimoelkot7-art.github.io/Web-site-M-L/og-card.jpg">
-<meta property="og:locale" content="ar_EG">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100e14'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%23eca134' text-anchor='middle'%3EM%26L%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#100e14">
+<meta name="robots" content="noindex">
+<title>M&amp;L | إكسسوارات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --noir:#100e14; --noir-2:#181522; --card:#1d1929;
   --ivory:#f5efe4; --ivory-2:#cfc6b4;
   --amber:#eca134; --amber-deep:#c77f1a;
-  --green:#25d366;
   --line:rgba(236,161,52,.18);
 }
 *{box-sizing:border-box; margin:0; padding:0;}
-html{scroll-behavior:smooth;}
 body{
   background:var(--noir); color:var(--ivory);
-  font-family:'Tajawal',sans-serif; line-height:1.7;
+  font-family:'Tajawal',sans-serif; line-height:1.8;
+  min-height:100dvh; display:flex; flex-direction:column;
   overflow-x:hidden;
 }
-h1,h2,h3,.display{font-family:'El Messiri',serif;}
+h1{font-family:'El Messiri',serif;}
 a{color:inherit; text-decoration:none;}
-button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
-.wrap{max-width:1100px; margin:0 auto; padding:0 20px;}
-
-/* ---------- header ---------- */
 header{
-  position:sticky; top:0; z-index:50;
-  background:rgba(16,14,20,.92); backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
+  background:rgba(16,14,20,.92);
 }
-.header-in{display:flex; align-items:center; justify-content:space-between; height:60px;}
+.header-in{
+  max-width:760px; margin:0 auto; padding:0 20px;
+  height:60px; display:flex; align-items:center; justify-content:space-between;
+}
 .logo{font-family:'El Messiri',serif; font-size:24px; font-weight:700; letter-spacing:1px;}
 .logo .amp{color:var(--amber);}
-nav.links{display:flex; gap:22px; font-weight:500; font-size:15px;}
-nav.links a{opacity:.85; transition:.2s;}
-nav.links a:hover{opacity:1; color:var(--amber);}
 .lang-btn{
   border:1.5px solid var(--line); border-radius:999px; padding:6px 16px;
-  font-size:13px; font-weight:700; transition:.2s;
+  font-size:13px; font-weight:700; font-family:inherit; color:var(--ivory);
+  background:none; cursor:pointer; transition:.2s;
 }
 .lang-btn:hover{border-color:var(--amber); color:var(--amber);}
-.burger{display:none; flex-direction:column; gap:5px; padding:8px;}
-.burger span{width:24px; height:2px; background:var(--ivory); border-radius:2px;}
-.mobile-menu{display:none; flex-direction:column; padding:10px 20px 18px; gap:12px; border-top:1px solid var(--line);}
-.mobile-menu.open{display:flex;}
-.mobile-menu a{font-size:16px; font-weight:600;}
-@media(max-width:760px){ nav.links{display:none;} .burger{display:flex;} }
-
-/* ---------- banner ---------- */
-.banner{
-  background:linear-gradient(90deg,var(--amber),var(--amber-deep),var(--amber));
-  color:var(--noir); overflow:hidden; white-space:nowrap; padding:8px 0;
-  font-weight:800; font-size:14px;
+main{
+  flex:1; display:flex; align-items:center; justify-content:center;
+  padding:36px 20px 48px;
 }
-.banner-track{display:inline-block; animation:slide 22s linear infinite;}
-.banner-track span{margin:0 34px;}
-@keyframes slide{ from{transform:translateX(0);} to{transform:translateX(50%);} }
-[dir="ltr"] .banner-track{animation-name:slideL;}
-@keyframes slideL{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
-
-/* ---------- hero ---------- */
-.hero{padding:64px 0 44px; text-align:center;}
-.hero .kicker{letter-spacing:4px; font-size:12px; color:var(--amber); font-weight:700; margin-bottom:14px;}
-.hero h1{font-size:clamp(38px,8vw,72px); font-weight:700; line-height:1.25;}
-.hero h1 .amp{color:var(--amber);}
-.hero p{max-width:560px; margin:16px auto 28px; color:var(--ivory-2); font-size:17px;}
-.cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
-.btn{
-  display:inline-flex; align-items:center; gap:8px;
-  padding:13px 30px; border-radius:999px; font-weight:800; font-size:15px;
-  transition:.2s; border:1.5px solid transparent;
-}
-.btn-amber{background:var(--amber); color:var(--noir);}
-.btn-amber:hover{background:var(--amber-deep);}
-.btn-ghost{border-color:var(--line); color:var(--ivory);}
-.btn-ghost:hover{border-color:var(--amber); color:var(--amber);}
-.btn-green{background:var(--green); color:#062b16;}
-.btn-green:hover{filter:brightness(1.1);}
-
-/* ---------- sections ---------- */
-section{padding:44px 0;}
-.sec-title{font-size:clamp(26px,5vw,36px); text-align:center; margin-bottom:6px;}
-.sec-title::after{content:""; display:block; width:56px; height:3px; border-radius:3px; background:var(--amber); margin:10px auto 0;}
-.sec-sub{text-align:center; color:var(--ivory-2); margin-bottom:30px; font-size:15px;}
-
-/* ---------- featured ---------- */
-.feat-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px;}
-.feat-badge{
-  position:absolute; top:12px; inset-inline-start:12px; z-index:2;
-  background:var(--amber); color:var(--noir);
-  font-size:11px; font-weight:800; padding:4px 12px; border-radius:999px;
-}
-
-/* ---------- chips ---------- */
-.chips{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:26px;}
-.chip{
-  padding:9px 20px; border-radius:999px; border:1.5px solid var(--line);
-  font-weight:700; font-size:14px; color:var(--ivory-2); transition:.2s;
-}
-.chip:hover{border-color:var(--amber); color:var(--amber);}
-.chip.active{background:var(--amber); border-color:var(--amber); color:var(--noir);}
-
-/* ---------- product cards ---------- */
-.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px;}
 .card{
-  position:relative; background:var(--card); border:1px solid var(--line);
-  border-radius:18px; overflow:hidden; transition:transform .25s, box-shadow .25s;
-  display:flex; flex-direction:column;
+  width:100%; max-width:520px; text-align:center;
+  background:linear-gradient(180deg,var(--card),var(--noir-2));
+  border:1px solid var(--line); border-radius:22px;
+  padding:38px 24px 32px;
+  box-shadow:0 30px 70px -40px rgba(236,161,52,.45);
 }
-.card:hover{transform:translateY(-5px); box-shadow:0 18px 34px -16px rgba(236,161,52,.25);}
-.thumb{position:relative; aspect-ratio:3/3.4; background:var(--noir-2); overflow:hidden;}
-.thumb img{width:100%; height:100%; object-fit:cover; display:block; transition:opacity .3s;}
-.dots{position:absolute; bottom:10px; left:0; right:0; display:flex; gap:6px; justify-content:center; z-index:2;}
-.dots i{width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.45); cursor:pointer;}
-.dots i.on{background:var(--amber);}
-.card-body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1;}
-.card-cat{font-size:12px; color:var(--amber); font-weight:700;}
-.card-name{font-family:'El Messiri',serif; font-size:18px; font-weight:600; line-height:1.4;}
-.card-line{font-size:13.5px; color:var(--ivory-2); flex:1;}
-.card-foot{display:flex; align-items:center; justify-content:space-between; margin-top:8px;}
-.price{font-size:18px; font-weight:800; color:var(--amber);}
-.price small{font-size:12px; font-weight:500; color:var(--ivory-2);}
-.card-actions{display:flex; gap:8px; margin-top:10px;}
-.order-btn{
-  flex:1; text-align:center; padding:10px 12px; border-radius:999px;
-  background:var(--green); color:#062b16; font-weight:800; font-size:13.5px; transition:.2s;
+.kicker{
+  letter-spacing:4px; font-size:11px; font-weight:700; color:var(--amber);
+  margin-bottom:14px;
 }
-.order-btn:hover{filter:brightness(1.12);}
-.co-note{margin-top:12px; font-size:13px; text-align:center; color:var(--ivory-2);}
-.add-btn{
-  width:42px; border-radius:999px; border:1.5px solid var(--line);
-  font-size:18px; font-weight:800; color:var(--amber); transition:.2s;
+h1{font-size:clamp(26px,7vw,38px); line-height:1.35; font-weight:700;}
+h1 .gold{color:var(--amber);}
+.sub{margin:14px auto 26px; color:var(--ivory-2); font-size:16px; max-width:420px;}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  width:100%; max-width:360px; padding:15px 26px; border-radius:999px;
+  background:linear-gradient(135deg,var(--amber),var(--amber-deep));
+  color:#1a1206; font-weight:800; font-size:17px;
+  box-shadow:0 16px 34px -16px rgba(236,161,52,.75);
+  transition:transform .15s, filter .15s;
 }
-.add-btn:hover{border-color:var(--amber); background:rgba(236,161,52,.12);}
-
-/* ---------- empty state ---------- */
-.empty{
-  text-align:center; padding:60px 20px; color:var(--ivory-2);
-  border:1.5px dashed var(--line); border-radius:18px; max-width:480px; margin:0 auto;
+.btn:hover{transform:translateY(-1px); filter:brightness(1.06);}
+.btn svg{flex:none;}
+.note{margin-top:16px; font-size:13px; color:var(--ivory-2); opacity:.9;}
+.note b{color:var(--amber); font-weight:800;}
+footer{
+  border-top:1px solid var(--line); padding:16px 20px 22px; text-align:center;
+  font-size:12px; color:var(--ivory-2); opacity:.75;
 }
-.empty .big{font-size:40px; margin-bottom:10px;}
-
-/* ---------- about ---------- */
-.about-card{
-  background:var(--card); border:1px solid var(--line); border-radius:22px;
-  padding:36px; text-align:center; max-width:680px; margin:0 auto;
+@media(max-width:420px){
+  .card{padding:30px 18px 26px; border-radius:18px;}
+  .sub{font-size:15px;}
 }
-.about-card p{color:var(--ivory-2); margin-top:12px;}
-
-/* ---------- contact ---------- */
-.contact-grid{display:grid; gap:14px; max-width:560px; margin:0 auto;}
-.contact-row{
-  display:flex; align-items:center; gap:16px;
-  background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px;
-  transition:.2s;
-}
-.contact-row:hover{border-color:var(--amber);}
-.contact-row .ico{
-  width:46px; height:46px; border-radius:14px; flex-shrink:0;
-  display:flex; align-items:center; justify-content:center; font-size:22px;
-  background:rgba(236,161,52,.14);
-}
-.contact-row .lbl{font-size:12px; color:var(--ivory-2);}
-.contact-row .val{font-weight:700;}
-
-/* ---------- floats ---------- */
-.float-bot{
-  position:fixed; bottom:20px; inset-inline-start:20px; z-index:60;
-  width:54px; height:54px; border-radius:50%;
-  background:var(--amber); color:var(--noir); font-size:26px;
-  display:flex; align-items:center; justify-content:center;
-  box-shadow:0 8px 22px -6px rgba(236,161,52,.5); transition:.2s;
-}
-.float-bot:hover{transform:scale(1.08);}
-.cart-pill{
-  position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:60;
-  display:none; align-items:center; gap:10px;
-  background:var(--green); color:#062b16;
-  padding:13px 24px; border-radius:999px; font-weight:800; font-size:14.5px;
-  box-shadow:0 10px 26px -8px rgba(37,211,102,.55);
-}
-.cart-pill.show{display:flex;}
-
-/* ---------- checkout modal ---------- */
-.modal-bg{
-  position:fixed; inset:0; z-index:80; display:none;
-  background:rgba(10,8,14,.75); backdrop-filter:blur(4px);
-  align-items:flex-end; justify-content:center;
-}
-.modal-bg.open{display:flex;}
-.modal{
-  background:var(--noir-2); border:1px solid var(--line); border-bottom:none;
-  border-radius:22px 22px 0 0; width:100%; max-width:520px; max-height:92vh;
-  overflow-y:auto; padding:22px 20px 28px;
-}
-.modal h3{font-size:22px; text-align:center; margin-bottom:14px;}
-.co-items{margin-bottom:14px;}
-.co-line{display:flex; justify-content:space-between; font-size:14.5px; padding:6px 2px; border-bottom:1px dashed var(--line);}
-.co-line .q{color:var(--amber); font-weight:700;}
-.co-total{display:flex; justify-content:space-between; font-weight:800; font-size:16px; padding:10px 2px 0; color:var(--amber);}
-.field{margin-bottom:12px;}
-.field label{display:block; font-size:13px; color:var(--ivory-2); margin-bottom:5px; font-weight:700;}
-.field input, .field textarea{
-  width:100%; background:var(--card); border:1.5px solid var(--line); border-radius:12px;
-  padding:11px 14px; color:var(--ivory); font-family:inherit; font-size:15px;
-}
-.field input:focus, .field textarea:focus{outline:none; border-color:var(--amber);}
-.field textarea{resize:vertical; min-height:64px;}
-.pay-opts{display:grid; gap:10px; margin-bottom:14px;}
-.pay-opt{
-  display:flex; align-items:center; gap:12px; text-align:start;
-  background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:13px 16px;
-  font-weight:700; font-size:14.5px; transition:.2s; width:100%;
-}
-.pay-opt.sel{border-color:var(--amber); background:rgba(236,161,52,.1);}
-.pay-opt .radio{width:18px; height:18px; border-radius:50%; border:2px solid var(--ivory-2); flex-shrink:0;}
-.pay-opt.sel .radio{border-color:var(--amber); background:var(--amber);}
-.wallets{display:none; gap:10px; margin-bottom:14px;}
-.wallets.show{display:grid;}
-.wallet-row{
-  display:flex; align-items:center; justify-content:space-between;
-  background:var(--card); border:1px solid var(--line); border-radius:12px; padding:11px 16px;
-}
-.wallet-row .wn{font-size:13px; color:var(--ivory-2);}
-.wallet-row .wnum{font-weight:800; font-size:16px; letter-spacing:1px;}
-.copy-btn{
-  border:1.5px solid var(--line); border-radius:999px; padding:5px 14px;
-  font-size:12px; font-weight:700; color:var(--amber); transition:.2s;
-}
-.copy-btn:hover{border-color:var(--amber);}
-.co-submit{width:100%; justify-content:center; font-size:16px; padding:15px;}
-.co-close{position:absolute; top:14px; inset-inline-end:16px; font-size:22px; color:var(--ivory-2);}
-.form-err{color:#ff7b7b; font-size:13px; text-align:center; margin-bottom:10px; display:none;}
-.form-err.show{display:block;}
-.hint{font-size:13px; color:var(--amber); text-align:center; margin-top:8px; font-weight:700;}
-.co-line .nm{flex:1;}
-.qty-ctl{display:flex; align-items:center; gap:8px;}
-.qty-btn{
-  width:26px; height:26px; border-radius:50%; border:1.5px solid var(--line);
-  color:var(--amber); font-size:15px; font-weight:800; line-height:1;
-  display:flex; align-items:center; justify-content:center; transition:.2s;
-}
-.qty-btn:hover{border-color:var(--amber); background:rgba(236,161,52,.12);}
-.qty-n{min-width:20px; text-align:center; font-weight:800; color:var(--amber);}
-
-/* ---------- trust strip ---------- */
-.trust{border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:rgba(236,161,52,.05);}
-.trust-in{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:16px 0;}
-.trust-item{text-align:center; font-size:12.5px; color:var(--ivory-2); font-weight:500; line-height:1.55;}
-.trust-item .ti{font-size:20px; display:block; margin-bottom:5px;}
-
-/* ---------- product detail modal ---------- */
-.pd-gallery{position:relative; border-radius:16px; overflow:hidden; margin-bottom:16px; background:var(--card);}
-.pd-gallery img{width:100%; aspect-ratio:3/3.4; object-fit:cover; display:block; cursor:pointer;}
-.pdots{position:absolute; bottom:10px; left:0; right:0; display:flex; gap:6px; justify-content:center; z-index:2;}
-.pdots i{width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.45); cursor:pointer;}
-.pdots i.on{background:var(--amber);}
-.pd-cat{font-size:12.5px; color:var(--amber); font-weight:700; margin-bottom:2px;}
-.pd-name{font-size:21px; text-align:start !important; margin-bottom:6px !important;}
-.pd-desc{font-size:14.5px; color:var(--ivory-2); margin-bottom:12px;}
-.pd-meta{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
-.pd-tag{border:1.5px solid var(--line); border-radius:999px; padding:4px 14px; font-size:12.5px; color:var(--ivory-2);}
-.pd-price-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;}
-.pd-price{font-size:26px; font-weight:800; color:var(--amber);}
-.pd-price small{font-size:14px; color:var(--ivory-2); font-weight:500;}
-.pd-offer{font-size:12.5px; color:var(--amber); font-weight:700;}
-.pd-actions{display:flex; gap:8px;}
-.pd-actions .order-btn{flex:1.6; padding:14px 12px; font-size:15px;}
-.pd-add{
-  flex:1; border-radius:999px; border:1.5px solid var(--amber); color:var(--amber);
-  font-weight:800; font-size:14.5px; transition:.2s;
-}
-.pd-add:hover{background:rgba(236,161,52,.12);}
-
-/* ---------- toast ---------- */
-.toast{
-  position:fixed; top:74px; left:50%; transform:translateX(-50%) translateY(-16px);
-  background:var(--card); border:1px solid var(--amber); color:var(--ivory);
-  padding:10px 22px; border-radius:999px; font-size:14px; font-weight:700;
-  opacity:0; pointer-events:none; transition:.3s; z-index:100;
-}
-.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
-
-footer{border-top:1px solid var(--line); padding:26px 0; text-align:center; color:var(--ivory-2); font-size:13px;}
-@media(max-width:520px){
-  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px;}
-  .card-name{font-size:15.5px;}
-  .hero{padding:44px 0 32px;}
-}
-@media(prefers-reduced-motion:reduce){ .banner-track{animation:none;} html{scroll-behavior:auto;} }
 </style>
 </head>
 <body>
-
-<!-- ============================================================
-     M&L store - single file. Editable config is in the CONFIG
-     block in the script below (banner, WhatsApp, links).
-     Products load LIVE from the app catalog and fall back to
-     the embedded snapshot if the fetch fails.
-============================================================= -->
-
 <header>
-  <div class="wrap header-in">
-    <a class="logo" href="#top">M<span class="amp">&amp;</span>L</a>
-    <nav class="links">
-      <a href="#top" data-i18n="nav_home">الرئيسية</a>
-      <a href="#products" data-i18n="nav_products">المنتجات</a>
-      <a href="#about" data-i18n="nav_about">حكايتنا</a>
-      <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
-    </nav>
-    <div style="display:flex; gap:10px; align-items:center;">
-      <button class="lang-btn" id="shareBtn" aria-label="share" title="شارك المتجر">📤</button>
-      <button class="lang-btn" id="langBtn">EN</button>
-      <button class="burger" id="burger" aria-label="menu"><span></span><span></span><span></span></button>
-    </div>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#top" data-i18n="nav_home">الرئيسية</a>
-    <a href="#products" data-i18n="nav_products">المنتجات</a>
-    <a href="#about" data-i18n="nav_about">حكايتنا</a>
-    <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
+  <div class="header-in">
+    <span class="logo">M<span class="amp">&amp;</span>L</span>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to English">EN</button>
   </div>
 </header>
 
-<div class="banner" id="top"><div class="banner-track" id="bannerTrack"></div></div>
-
-<section class="hero">
-  <div class="wrap">
-    <p class="kicker" data-i18n="kicker">إكسسوارات • جولد بليتد وستانلس ستيل • أسعار في المتناول</p>
-    <h1 data-i18n="hero_title">لمستك في كل قطعة</h1>
-    <p data-i18n="hero_sub">سلاسل، خواتم، أساور، ساعات وكومبوهات مختارة بعناية. شوف اللي يعجبك واطلبه واتساب في ثانية.</p>
-    <div class="cta-row">
-      <a href="#products" class="btn btn-amber" data-i18n="cta_shop">تسوق دلوقتي</a>
-      <a class="btn btn-ghost" id="heroBot" target="_blank" rel="noopener" data-i18n="cta_bot">كلم المساعد الذكي 🤖</a>
-    </div>
+<main>
+  <div class="card">
+    <p class="kicker" data-i18n="kicker">المتجر القديم</p>
+    <h1><span data-i18n="h1a">المتجر ده قفل،</span><br><span class="gold" data-i18n="h1b">والجديد شغال</span></h1>
+    <p class="sub" data-i18n="sub">التشكيلة كلها بقت على الموقع الجديد: المنتجات، الأسعار، والطلب على واتساب.</p>
+    <a class="btn" id="goBtn" href="https://is.gd/mlacc">
+      <span data-i18n="btn">روح للمتجر الجديد</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    </a>
+    <p class="note"><span data-i18n="noteA">المتجر اتنقل — هنحوّلك على الموقع الجديد تلقائيًا خلال</span> <b id="secs">3</b> <span data-i18n="noteB">ثواني</span></p>
   </div>
-</section>
+</main>
 
-<section class="trust">
-  <div class="wrap trust-in">
-    <div class="trust-item"><span class="ti">🚚</span><span data-i18n="trust_1">توصيل للقاهرة وكل المحافظات</span></div>
-    <div class="trust-item"><span class="ti">💬</span><span data-i18n="trust_2">مصاريف الشحن بتتأكد على واتساب مع الأوردر</span></div>
-    <div class="trust-item"><span class="ti">🛡️</span><span data-i18n="trust_3">استرجاع لعيوب التصنيع خلال ٣ أيام من الاستلام</span></div>
-  </div>
-</section>
-
-<section id="featured">
-  <div class="wrap">
-    <h2 class="sec-title" data-i18n="feat_title">عروض الكومبو 🔥</h2>
-    <p class="sec-sub" data-i18n="feat_sub">الكومبوهات الأكثر طلبًا - لفترة محدودة</p>
-    <div class="feat-grid" id="featGrid"></div>
-  </div>
-</section>
-
-<section id="products">
-  <div class="wrap">
-    <h2 class="sec-title" data-i18n="prod_title">المنتجات</h2>
-    <p class="sec-sub" data-i18n="prod_sub">اختار اللي يعجبك واطلبه واتساب على طول</p>
-    <div class="chips" id="chips"></div>
-    <div class="grid" id="grid"></div>
-    <div class="empty" id="menEmpty" style="display:none;">
-      <div class="big">⏳</div>
-      <p data-i18n="men_soon">تشكيلة الرجالي في الطريق - قريبًا جدًا</p>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap">
-    <h2 class="sec-title" data-i18n="about_title">حكاية M&L</h2>
-    <p class="sec-sub"></p>
-    <div class="about-card">
-      <p data-i18n="about_text">M&L براند إكسسوارات مصري بيختار كل قطعة بعناية: خامات تدوم، أسعار في المتناول، وستايل يعبّر عنك. علامة الـ & عندنا هي الوصلة بين القطعة وصاحبها - كل قطعة بتكمل اللي بيلبسها.</p>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <h2 class="sec-title" data-i18n="contact_title">تواصل معنا</h2>
-    <p class="sec-sub" data-i18n="contact_sub">أسرع رد دايمًا على واتساب</p>
-    <div class="contact-grid">
-      <a class="contact-row" id="waRow" target="_blank" rel="noopener">
-        <div class="ico">💬</div>
-        <div><p class="lbl" data-i18n="lbl_wa">واتساب الطلبات</p><p class="val" dir="ltr">01148434241</p></div>
-      </a>
-      <a class="contact-row" id="botRow" target="_blank" rel="noopener">
-        <div class="ico">🤖</div>
-        <div><p class="lbl" data-i18n="lbl_bot">المساعد الذكي</p><p class="val" data-i18n="lbl_bot_val">اسأل عن أي منتج أو توفر - بيرد فورًا</p></div>
-      </a>
-      <a class="contact-row" id="igRow" style="display:none;" target="_blank" rel="noopener">
-        <div class="ico">📸</div>
-        <div><p class="lbl" data-i18n="lbl_ig">انستجرام</p><p class="val" data-i18n="lbl_ig_val">تابع لوكات وتنسيقات يومية</p></div>
-      </a>
-      <a class="contact-row" href="https://www.facebook.com/share/1JY8V9kRdZ/" target="_blank" rel="noopener">
-        <div class="ico">📘</div>
-        <div><p class="lbl" data-i18n="lbl_fb">فيسبوك</p><p class="val" data-i18n="lbl_fb_val">تابع كل جديدنا أول بأول</p></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <p data-i18n="footer">M&L © 2026 - صنع بحب في مصر 🇪🇬</p>
-</footer>
-
-<a class="float-bot" id="floatBot" target="_blank" rel="noopener" aria-label="assistant" title="المساعد الذكي">🤖</a>
-<button class="cart-pill" id="cartPill"></button>
-
-<div class="modal-bg" id="coModal">
-  <div class="modal" style="position:relative;">
-    <button class="co-close" id="coClose" aria-label="close">✕</button>
-    <h3 data-i18n="co_title">إتمام الأوردر 🛍️</h3>
-    <div class="co-items" id="coItems"></div>
-    <div class="field"><label data-i18n="co_name">الاسم</label><input id="fName" type="text"></div>
-    <div class="field"><label data-i18n="co_phone">رقم الموبايل</label><input id="fPhone" type="tel" inputmode="numeric" dir="ltr" style="text-align:end;" placeholder="01xxxxxxxxx"></div>
-    <div class="field"><label data-i18n="co_addr">العنوان بالتفصيل (المحافظة - المنطقة - الشارع)</label><textarea id="fAddr"></textarea></div>
-    <div class="pay-opts">
-      <button class="pay-opt sel" data-pay="cod"><span class="radio"></span><span data-i18n="co_cod">كاش عند الاستلام 💵</span></button>
-      <button class="pay-opt" data-pay="wallet"><span class="radio"></span><span data-i18n="co_wallet">تحويل محفظة إلكترونية 📲</span></button>
-    </div>
-    <div class="wallets" id="walletBox"></div>
-    <p class="form-err" id="coErr"></p>
-    <button class="btn btn-green co-submit" id="coSubmit" data-i18n="co_submit">تأكيد وإرسال واتساب ✅</button>
-    <p class="co-note" data-i18n="co_note">هنأكد أوردرك على واتساب خلال دقائق ⏱️</p>
-  </div>
-</div>
-<div class="modal-bg" id="pdModal">
-  <div class="modal" style="position:relative;">
-    <button class="co-close" id="pdClose" aria-label="close">✕</button>
-    <div class="pd-gallery" id="pdImgs"></div>
-    <p class="pd-cat" id="pdCat"></p>
-    <h3 class="pd-name" id="pdName"></h3>
-    <p class="pd-desc" id="pdDesc"></p>
-    <div class="pd-meta">
-      <span class="pd-tag" id="pdMat"></span>
-    </div>
-    <div class="pd-price-row">
-      <span class="pd-price" id="pdPrice"></span>
-      <span class="pd-offer" data-i18n="pd_offer">خصم 15% على الأوردر فوق 500 جنيه 🎁</span>
-    </div>
-    <div class="pd-actions">
-      <button class="order-btn" id="pdOrder">اطلب واتساب</button>
-      <button class="pd-add" id="pdAdd" data-i18n="pd_add">ضيف للأوردر 🛒</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
+<footer>M&amp;L Accessories</footer>
 
 <script>
-/* =================== EDITABLE CONFIG =================== */
-const CONFIG = {
-  wa: "201148434241",
-  bot: "https://kimoelkot7-art.github.io/ml-assistant/bot/",
-  catalog: "https://kimoelkot7-art.github.io/ml-assistant/bot/catalog.json",
-  imgBase: "https://kimoelkot7-art.github.io/ml-assistant/bot/",
-  bannerAr: "خصم 15% على أي أوردر فوق 500 جنيه 🔥",
-  bannerEn: "15% off any order over 500 EGP 🔥",
-  wallets: [
-    {nameAr:"فودافون كاش", nameEn:"Vodafone Cash", num:"01060030787"},
-    {nameAr:"اتصالات كاش", nameEn:"Etisalat Cash", num:"01150617769"},
-    {nameAr:"انستاباي", nameEn:"InstaPay", num:"lotfy21@instapay"}
-  ],
-  instapayLink: "https://ipn.eg/S/lotfy21/instapay/1Rfjeo",
-  instagram: ""  /* e.g. "https://instagram.com/HANDLE" - row hidden while empty */
-};
-/* ======================================================= */
-
-const I18N = {
-  ar: {
-    nav_home:"الرئيسية", nav_products:"المنتجات", nav_about:"حكايتنا", nav_contact:"تواصل معنا",
-    kicker:"إكسسوارات • جولد بليتد وستانلس ستيل • أسعار في المتناول",
-    hero_title:"لمستك في كل قطعة",
-    hero_sub:"سلاسل، خواتم، أساور، ساعات وكومبوهات مختارة بعناية. شوف اللي يعجبك واطلبه واتساب في ثانية.",
-    cta_shop:"تسوق دلوقتي", cta_bot:"كلم المساعد الذكي 🤖",
-    feat_title:"عروض الكومبو 🔥", feat_sub:"الكومبوهات الأكثر طلبًا - لفترة محدودة",
-    prod_title:"المنتجات", prod_sub:"اختار اللي يعجبك واطلبه واتساب على طول",
-    men_soon:"تشكيلة الرجالي في الطريق - قريبًا جدًا",
-    about_title:"حكاية M&L",
-    about_text:"M&L براند إكسسوارات مصري بيختار كل قطعة بعناية: خامات تدوم، أسعار في المتناول، وستايل يعبّر عنك. علامة الـ & عندنا هي الوصلة بين القطعة وصاحبها - كل قطعة بتكمل اللي بيلبسها.",
-    contact_title:"تواصل معنا", contact_sub:"أسرع رد دايمًا على واتساب",
-    lbl_wa:"واتساب الطلبات", lbl_bot:"المساعد الذكي", lbl_bot_val:"اسأل عن أي منتج أو توفر - بيرد فورًا",
-    lbl_fb:"فيسبوك", lbl_fb_val:"تابع كل جديدنا أول بأول",
-    lbl_ig:"انستجرام", lbl_ig_val:"تابع لوكات وتنسيقات يومية",
-    footer:"M&L © 2026 - صنع بحب في مصر 🇪🇬",
-    egp:"جنيه", order_wa:"اطلب واتساب", added:"اتضاف للأوردر ✅",
-    cart:(n,t)=>`الأوردر • ${n} قطعة • ${t} جنيه - ابعت واتساب`,
-    msg_one:(t,p)=>`السلام عليكم 👋 عايز أطلب: ${t} - ${p} جنيه`,
-    msg_cart:(lines,t)=>`السلام عليكم 👋 عايز أطلب:\n${lines}\nالإجمالي: ${t} جنيه`,
-    co_title:"إتمام الأوردر 🛍️", co_name:"الاسم", co_phone:"رقم الموبايل", co_addr:"العنوان بالتفصيل (المحافظة - المنطقة - الشارع)",
-    co_cod:"كاش عند الاستلام 💵", co_wallet:"تحويل محفظة إلكترونية 📲", co_submit:"تأكيد وإرسال واتساب ✅",
-    co_err_fill:"من فضلك كمّل الاسم ورقم الموبايل والعنوان", co_err_phone:"رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01",
-    co_copy:"نسخ", co_copied:"اتنسخ ✅",
-    co_pay_cod:"كاش عند الاستلام", co_pay_wallet:(w)=>`تحويل محفظة (${w})`, co_instapay:"ادفع بانستاباي ⚡",
-    co_subtotal:"المجموع", co_discount:"خصم 15%", co_total:"الإجمالي",
-    co_hint:(x)=>`فاضل ${x} جنيه وتاخد خصم 15% 🎁`,
-    co_note:"هنأكد أوردرك على واتساب خلال دقائق ⏱️",
-    pd_offer:"خصم 15% على الأوردر فوق 500 جنيه 🎁",
-    pd_add:"ضيف للأوردر 🛒",
-    trust_1:"توصيل للقاهرة وكل المحافظات",
-    trust_2:"مصاريف الشحن بتتأكد على واتساب مع الأوردر",
-    trust_3:"استرجاع لعيوب التصنيع خلال ٣ أيام من الاستلام",
-    share_text:"اكسسوارات M&L ✨ شوف التشكيلة واطلب واتساب",
-    share_copied:"اتنسخ لينك المتجر ✅",
-    totals:(sub,disc,total)=> disc>0 ? `المجموع: ${sub} جنيه\nخصم 15%: -${disc} جنيه\nالإجمالي: ${total} جنيه` : `الإجمالي: ${total} جنيه`,
-    msg_order:(lines,totalsText,name,phone,addr,pay)=>`السلام عليكم 👋 أوردر جديد من الموقع 🛍️\n${lines}\n${totalsText}\n—————\nالاسم: ${name}\nالموبايل: ${phone}\nالعنوان: ${addr}\nالدفع: ${pay}`,
-    cat_all:"الكل", cat_men:"رجالي",
-    cats:{"سلاسل":"سلاسل","خواتم":"خواتم","أساور":"أساور","أطقم":"أطقم","ساعات":"ساعات"}
-  },
-  en: {
-    nav_home:"Home", nav_products:"Products", nav_about:"Our Story", nav_contact:"Contact",
-    kicker:"ACCESSORIES • GOLD PLATED & STAINLESS STEEL • FAIR PRICES",
-    hero_title:"Your touch in every piece",
-    hero_sub:"Necklaces, rings, bracelets, watches and combos, picked with care. Find what you love and order it on WhatsApp in seconds.",
-    cta_shop:"Shop Now", cta_bot:"Ask our smart assistant 🤖",
-    feat_title:"Combo Deals 🔥", feat_sub:"Most-wanted combos - limited time",
-    prod_title:"Products", prod_sub:"Pick what you like and order it straight on WhatsApp",
-    men_soon:"Men's collection is on its way - very soon",
-    about_title:"The M&L Story",
-    about_text:"M&L is an Egyptian accessories brand that picks every piece with care: materials that last, prices within reach, and style that speaks for you. Our & is the link between each piece and its owner.",
-    contact_title:"Contact Us", contact_sub:"Fastest reply is always on WhatsApp",
-    lbl_wa:"Orders WhatsApp", lbl_bot:"Smart Assistant", lbl_bot_val:"Ask about any product or availability - instant replies",
-    lbl_fb:"Facebook", lbl_fb_val:"Follow every new drop first",
-    lbl_ig:"Instagram", lbl_ig_val:"Daily looks and styling ideas",
-    footer:"M&L © 2026 - Made with love in Egypt 🇪🇬",
-    egp:"EGP", order_wa:"Order on WhatsApp", added:"Added to your order ✅",
-    cart:(n,t)=>`Order • ${n} items • ${t} EGP - send on WhatsApp`,
-    msg_one:(t,p)=>`Hi 👋 I'd like to order: ${t} - ${p} EGP`,
-    msg_cart:(lines,t)=>`Hi 👋 I'd like to order:\n${lines}\nTotal: ${t} EGP`,
-    co_title:"Complete your order 🛍️", co_name:"Name", co_phone:"Mobile number", co_addr:"Full address (Governorate - Area - Street)",
-    co_cod:"Cash on delivery 💵", co_wallet:"E-wallet transfer 📲", co_submit:"Confirm and send on WhatsApp ✅",
-    co_err_fill:"Please fill in your name, mobile number and address", co_err_phone:"Mobile number must be 11 digits starting with 01",
-    co_copy:"Copy", co_copied:"Copied ✅",
-    co_pay_cod:"Cash on delivery", co_pay_wallet:(w)=>`Wallet transfer (${w})`, co_instapay:"Pay with InstaPay ⚡",
-    co_subtotal:"Subtotal", co_discount:"Discount 15%", co_total:"Total",
-    co_hint:(x)=>`Add ${x} EGP more to get 15% off 🎁`,
-    co_note:"We'll confirm your order on WhatsApp within minutes ⏱️",
-    
-    pd_offer:"15% off orders over 500 EGP 🎁",
-    pd_add:"Add to order 🛒",
-    trust_1:"Delivery to Cairo and all governorates",
-    trust_2:"Shipping fees are confirmed on WhatsApp with your order",
-    trust_3:"Returns for manufacturing defects within 3 days of delivery",
-    share_text:"M&L accessories ✨ browse the collection and order on WhatsApp",
-    share_copied:"Store link copied ✅",
-    totals:(sub,disc,total)=> disc>0 ? `Subtotal: ${sub} EGP\nDiscount 15%: -${disc} EGP\nTotal: ${total} EGP` : `Total: ${total} EGP`,
-    msg_order:(lines,totalsText,name,phone,addr,pay)=>`Hi 👋 New order from the website 🛍️\n${lines}\n${totalsText}\n—————\nName: ${name}\nMobile: ${phone}\nAddress: ${addr}\nPayment: ${pay}`,
-    cat_all:"All", cat_men:"Men",
-    cats:{"سلاسل":"Necklaces","خواتم":"Rings","أساور":"Bracelets","أطقم":"Sets","ساعات":"Watches"}
-  }
-};
-
-/* Curated copy for known catalog items (fresh site copy, not post captions) */
-const CURATED = {"p1795710000017": {"t": "كومبو 3 سلاسل جولد ✨", "d": "ورد أسود + شعار حرفين + حجر أسود دائري، ستانلس", "te": "Gold 3-Chain Combo", "de": "Black flowers + two-letter logo + black round stone, stainless", "c": "أطقم"}, "p1795710000013": {"t": "بوكس هدية رجالي أسود 🖤", "d": "محفظة جلد + ساعة + إسورتين + سلسلة، ستانلس أسود", "te": "Men's Gift Box, Black", "de": "Leather wallet + watch + 2 bracelets + pendant chain, black stainless", "c": "أطقم"}, "p1795710000014": {"t": "بوكس هدية رجالي سيلفر 🤍", "d": "محفظة جلد + ساعة + إسورتين + سلسلة، ستانلس سيلفر", "te": "Men's Gift Box, Silver", "de": "Leather wallet + watch + 2 bracelets + pendant chain, silver stainless", "c": "أطقم"}, "p1795710000015": {"t": "بوكس هدية رجالي بالاسم 🎁", "d": "محفظة + ساعة + إسورة + سلسلة، والبوكس عليه الاسم منقوش", "te": "Men's Gift Box with Engraved Name", "de": "Wallet + watch + bracelet + chain, name engraved on the box", "c": "أطقم"}, "p1795710000016": {"t": "طقم سلسلة وإسورة الدائرة ✨", "d": "سلسلة ستانلس بدلاية دائرة جولد بفصوص + إسورة", "te": "Circle Chain & Bracelet Set", "de": "Stainless chain with gold-plated studded circle pendant + bracelet", "c": "أطقم"}, "p1795710000012": {"t": "سلسلة الأسد 🦁", "d": "أسد مجسّم بتفاصيل دقيقة ولمعة ذهبية، ستانلس ضد تغيير اللون", "te": "Lion Necklace", "de": "Detailed gold-tone lion pendant, stainless steel, anti-tarnish", "c": "سلاسل"}, "p1795710000010": {"t": "كومبو الساعة والسوار الأسود 🖤", "d": "ساعة كاربون بأرقام عربي + سوار ستانلس أسود", "te": "Black Watch & Bracelet Combo", "de": "Carbon Arabic-numeral watch + black stainless bracelet", "c": "ساعات"}, "p1795710000011": {"t": "ساعة رجالي كاربون ⌚", "d": "أرقام عربي، خفيفة وشيك مع أي لبس", "te": "Men's Carbon Watch", "de": "Arabic numerals, light and sharp with any outfit", "c": "ساعات"}, "p1795688167629": {"t": "براسليت كف اليد 🪬", "d": "العين الزرقا اللي بتحمي وبتجمّل", "te": "Hamsa Hand Bracelet", "de": "The blue eye that protects in style", "c": "أساور"}, "p1795650566984": {"t": "كومبو الانفنتي ♾️", "d": "سلسلة انفنتي + خاتم «أنتِ» في طقم واحد", "te": "Infinity Combo", "de": "Infinity necklace + 'You' ring in one set", "c": "أطقم"}, "p1795650523927": {"t": "طقم الأزوردي 💎", "d": "سلسلة وخاتم بحجر أزوردي لامع", "te": "Azure Set", "de": "Necklace + ring with a sparkling azure stone", "c": "أطقم"}, "p1795650471028": {"t": "خاتم القمر والنجمة 🌙", "d": "سيلفر وجولد، فري سايز على أي إيد", "te": "Moon & Star Ring", "de": "Silver or gold, free size", "c": "خواتم"}, "p1795650429777": {"t": "خاتم الوردة 🌸", "d": "وردة حمرا ناعمة تلفت كل النظرات", "te": "Rose Ring", "de": "A soft red rose that turns heads", "c": "خواتم"}, "p1795650193256": {"t": "أساور وايد فخمة ✨", "d": "موديل الكريستال المدور أو الميدالية الكلاسيكية", "te": "Wide Statement Bangles", "de": "Round-crystal or classic-medallion style", "c": "أساور"}, "p1795650163386": {"t": "سلاسل الكريسماس 🎄", "d": "غزالة، رجل ثلج، بابا نويل، أو شجرة", "te": "Christmas Necklaces", "de": "Reindeer, snowman, Santa or tree", "c": "سلاسل"}, "p1795650011622": {"t": "سلسلة آية الكرسي المدورة 🤲", "d": "حماية وأناقة، متاحة بـ3 ألوان", "te": "Round Ayat Al-Kursi Necklace", "de": "Protection and elegance in 3 colors", "c": "سلاسل"}, "p1795649994342": {"t": "طقم آية الكرسي 💫", "d": "إسوارة + سلسلة بار منقوشة، بـ3 ألوان", "te": "Ayat Al-Kursi Set", "de": "Engraved bracelet + bar necklace, 3 colors", "c": "أطقم"}, "p1795649972918": {"t": "سلسلة فالله خير حافظًا ✨", "d": "شكل ومعنى في قطعة واحدة", "te": "'Felah Kheir Hafezan' Necklace", "de": "Meaning and style in one piece", "c": "سلاسل"}, "p1795649948869": {"t": "سلسلة القمر والنجوم 🌙", "d": "طبقتين خفيفة وشيك على أي لوك", "te": "Moon & Stars Necklace", "de": "Two light layers for any look", "c": "سلاسل"}, "p1795649927449": {"t": "الخاتم الثلاثي 💍", "d": "3 خواتم في 1 بأحجار لامعة", "te": "Triple Ring", "de": "3 rings in 1 with sparkling stones", "c": "خواتم"}, "p1795649906090": {"t": "سلسلة باقة الورد 🌷", "d": "وردة عمرها ما تدبل، سيلفر وجولد", "te": "Rose Bouquet Necklace", "de": "A rose that never wilts, silver or gold", "c": "سلاسل"}, "p1795649886999": {"t": "كومبو 6 أساور 🔥", "d": "تصاميم مختلفة تلبسيها مع بعض أو لوحدها", "te": "6-Bracelet Combo", "de": "Six gold designs, together or solo", "c": "أساور"}, "p1795649857543": {"t": "ساعة رولكس هاي كوبي ⌚", "d": "خامة وتشطيب شيك، متاحة بألوان", "te": "Rolex-Style Watch (High Copy)", "de": "Clean build and finish, several colors", "c": "ساعات"}, "p1795649823758": {"t": "سلسلة الغزالة 🦌", "d": "الغزالة التريندي بكل ألوانها", "te": "Deer Necklace", "de": "The trendy deer in every color", "c": "سلاسل"}, "p1795648620709": {"t": "الطقم الكامل 👑", "d": "4 قطع بتصميم ورق الشجر اللامع", "te": "Full Leaf Set", "de": "4 pieces with a shiny leaf design", "c": "أطقم"}, "p1795648429443": {"t": "سلسلة كف اليد 🪬", "d": "تفاصيل ملونة وضد تغيير اللون", "te": "Hamsa Necklace", "de": "Colorful details, anti-tarnish", "c": "سلاسل"}, "p1795648320321": {"t": "انسيال الخمسة 🧿", "d": "جمال وحماية يليق بأي لبس", "te": "Khamsa Tennis Bracelet", "de": "Beauty and protection for any outfit", "c": "أساور"}, "p1795648286683": {"t": "سلسلة Sun & Moon ☀️", "d": "الشمس والقمر في قطعة واحدة", "te": "Sun & Moon Necklace", "de": "Sun and moon in one piece", "c": "سلاسل"}, "p1795648260745": {"t": "كومبو 4 أساور ✨", "d": "كارتير + حصيرة + تنس + مسمار", "te": "4-Bracelet Combo", "de": "Cartier-style, mesh, tennis + nail", "c": "أطقم"}, "p1795648187478": {"t": "سلسلة آية الكرسي 🤲", "d": "نقش واضح وتفاصيل راقية", "te": "Ayat Al-Kursi Necklace", "de": "Clear engraving, refined details", "c": "سلاسل"}, "p1795648148695": {"t": "كومبو 3 أساور جولد ✨", "d": "مسمار + تنس + لينك في طقم واحد", "te": "Gold Trio Combo", "de": "Nail + tennis + link in one set", "c": "أطقم"}, "p1795650455934": {"t": "خاتم القمر والنجمة 🌙", "d": "سيلفر وجولد، فري سايز على أي إيد", "te": "Moon & Star Ring", "de": "Silver or gold, free size", "c": "خواتم"}, "p1795650181507": {"t": "أساور وايد فخمة ✨", "d": "موديل الكريستال المدور أو الميدالية الكلاسيكية", "te": "Wide Statement Bangles", "de": "Round-crystal or classic-medallion style", "c": "أساور"}, "p1795650148373": {"t": "سلاسل الكريسماس 🎄", "d": "غزالة، رجل ثلج، بابا نويل، أو شجرة", "te": "Christmas Necklaces", "de": "Reindeer, snowman, Santa or tree", "c": "سلاسل"}, "p1795704925779": {"t": "سلسلة الكريستال الملون الطويلة 🌈", "d": "ألوان كريستال تلمع مع أي لوك، وطول يلفت النظر", "te": "Long Colorful Crystal Necklace", "de": "Multicolor crystals that light up any look", "c": "سلاسل"}, "p1795704925780": {"t": "سلسلة الكريستال الملون الطويلة 🌈", "d": "ألوان كريستال تلمع مع أي لوك، وطول يلفت النظر", "te": "Long Colorful Crystal Necklace", "de": "Multicolor crystals that light up any look", "c": "سلاسل"}, "p1795710000009": {"t": "أساور السلك العريضة ✨", "d": "عريضة وترند، لمعتها دهب ونضيفة جدًا", "te": "Wide Wire Bangles", "de": "Trendy wide wire bangles with a golden shine", "c": "أساور"}, "p1795711000007": {"t": "أساور السلك العريضة ✨", "d": "عريضة وترند، لمعتها دهب ونضيفة جدًا", "te": "Wide Wire Bangles", "de": "Trendy wide wire bangles with a golden shine", "c": "أساور"}, "p1795711000008": {"t": "أساور السلك العريضة ✨", "d": "عريضة وترند، لمعتها دهب ونضيفة جدًا", "te": "Wide Wire Bangles", "de": "Trendy wide wire bangles with a golden shine", "c": "أساور"}, "p1795711000009": {"t": "أساور السلك العريضة ✨", "d": "عريضة وترند، لمعتها دهب ونضيفة جدًا", "te": "Wide Wire Bangles", "de": "Trendy wide wire bangles with a golden shine", "c": "أساور"}, "p1795710000008": {"t": "كومبو القمر الأسود 🖤", "d": "4 قطع سلسلة + أساور أسود بلمسة قوية", "te": "Black Moon Combo", "de": "4 pieces: necklace + black bracelets", "c": "أطقم"}, "p1795710000007": {"t": "كومبو القمر الأبيض 🤍", "d": "5 أساور فان كليف أبيض في طقم واحد", "te": "White Moon 5-Bracelet Combo", "de": "5 white Van Cleef-style bracelets in one set", "c": "أطقم"}, "p1795710000006": {"t": "انسيال فان كليف أسود 🖤", "d": "للرجالة والحريم، ستايل أسود قوي", "te": "Black Van Cleef Bracelet", "de": "Unisex, bold black style", "c": "أساور"}, "p1795710000005": {"t": "كومبو الرجالي الأسود 🖤", "d": "سلسلة + إسورة أسود بستايل قوي", "te": "Men's Black Combo", "de": "Necklace + bracelet in bold black", "c": "أطقم"}, "p1795710000004": {"t": "سلسلة دروب القلب ❤️", "d": "دلاية قلب بتفرق مع أي لوك", "te": "Heart Drop Necklace", "de": "A heart pendant that lifts any look", "c": "سلاسل"}, "p1795710000003": {"t": "السلسلة الرجالي دابل فيس 🖤🤍", "d": "وشّين أسود وأبيض بستايل ترندي", "te": "Men's Double-Face Chain", "de": "Black and white, two trendy faces", "c": "سلاسل"}, "p1795710000002": {"t": "انسيال الوردة 🌹", "d": "وردة ناعمة بكل الألوان اللي تحبيها", "te": "Rose Bracelet", "de": "A soft rose in every color you like", "c": "أساور"}, "p1795711000005": {"t": "انسيال الوردة 🌹", "d": "وردة ناعمة بكل الألوان اللي تحبيها", "te": "Rose Bracelet", "de": "A soft rose in every color you like", "c": "أساور"}, "p1795711000006": {"t": "انسيال الوردة 🌹", "d": "وردة ناعمة بكل الألوان اللي تحبيها", "te": "Rose Bracelet", "de": "A soft rose in every color you like", "c": "أساور"}, "p1795710000001": {"t": "خاتم الدائرة الملون 🌈", "d": "فصوص ملونة بلمعة تخطف العين", "te": "Colorful Stone Circle Ring", "de": "Colorful stones with an eye-catching sparkle", "c": "خواتم"}, "p1795711000003": {"t": "خاتم الدائرة الملون 🌈", "d": "فصوص ملونة بلمعة تخطف العين", "te": "Colorful Stone Circle Ring", "de": "Colorful stones with an eye-catching sparkle", "c": "خواتم"}, "p1795711000004": {"t": "خاتم الدائرة الملون 🌈", "d": "فصوص ملونة بلمعة تخطف العين", "te": "Colorful Stone Circle Ring", "de": "Colorful stones with an eye-catching sparkle", "c": "خواتم"}, "p1795710000000": {"t": "خاتم الفص الكبير 💍", "d": "فص كبير وشكل جديد يلفت النظرات", "te": "Big Stone Ring", "de": "A bold big stone, a fresh look", "c": "خواتم"}, "p1795711000001": {"t": "خاتم الفص الكبير 💍", "d": "فص كبير وشكل جديد يلفت النظرات", "te": "Big Stone Ring", "de": "A bold big stone, a fresh look", "c": "خواتم"}, "p1795711000002": {"t": "خاتم الفص الكبير 💍", "d": "فص كبير وشكل جديد يلفت النظرات", "te": "Big Stone Ring", "de": "A bold big stone, a fresh look", "c": "خواتم"}, "p1795708777323": {"t": "طقم آية الكرسي 💫", "d": "إسوارة + سلسلة بار منقوشة، بـ3 ألوان", "te": "Ayat Al-Kursi Set", "de": "Engraved bracelet + bar necklace, 3 colors", "c": "أطقم"}, "p1795708777322": {"t": "طقم آية الكرسي 💫", "d": "إسوارة + سلسلة بار منقوشة، بـ3 ألوان", "te": "Ayat Al-Kursi Set", "de": "Engraved bracelet + bar necklace, 3 colors", "c": "أطقم"}, "p1795708777321": {"t": "طقم آية الكرسي 💫", "d": "إسوارة + سلسلة بار منقوشة، بـ3 ألوان", "te": "Ayat Al-Kursi Set", "de": "Engraved bracelet + bar necklace, 3 colors", "c": "أطقم"}, "p1795707455322": {"t": "سلسلة آية الكرسي المدورة 🤲", "d": "حماية وأناقة، متاحة بـ3 ألوان", "te": "Round Ayat Al-Kursi Necklace", "de": "Protection and elegance in 3 colors", "c": "سلاسل"}, "p1795707455321": {"t": "سلسلة آية الكرسي المدورة 🤲", "d": "حماية وأناقة، متاحة بـ3 ألوان", "te": "Round Ayat Al-Kursi Necklace", "de": "Protection and elegance in 3 colors", "c": "سلاسل"}, "p1795707455320": {"t": "سلسلة آية الكرسي المدورة 🤲", "d": "حماية وأناقة، متاحة بـ3 ألوان", "te": "Round Ayat Al-Kursi Necklace", "de": "Protection and elegance in 3 colors", "c": "سلاسل"}, "p1795707189774": {"t": "سلاسل الكريسماس 🎄", "d": "غزالة، رجل ثلج، بابا نويل، أو شجرة", "te": "Christmas Necklaces", "de": "Reindeer, snowman, Santa or tree", "c": "سلاسل"}, "p1795707173456": {"t": "سلاسل الكريسماس 🎄", "d": "غزالة، رجل ثلج، بابا نويل، أو شجرة", "te": "Christmas Necklaces", "de": "Reindeer, snowman, Santa or tree", "c": "سلاسل"}, "p1795707156054": {"t": "سلاسل الكريسماس 🎄", "d": "غزالة، رجل ثلج، بابا نويل، أو شجرة", "te": "Christmas Necklaces", "de": "Reindeer, snowman, Santa or tree", "c": "سلاسل"}, "p1795706714481": {"t": "ساعة رولكس هاي كوبي ⌚", "d": "خامة وتشطيب شيك، متاحة بألوان", "te": "Rolex-Style Watch (High Copy)", "de": "Clean build and finish, several colors", "c": "ساعات"}, "p1795706699235": {"t": "ساعة رولكس هاي كوبي ⌚", "d": "خامة وتشطيب شيك، متاحة بألوان", "te": "Rolex-Style Watch (High Copy)", "de": "Clean build and finish, several colors", "c": "ساعات"}, "p1795706687990": {"t": "ساعة رولكس هاي كوبي ⌚", "d": "خامة وتشطيب شيك، متاحة بألوان", "te": "Rolex-Style Watch (High Copy)", "de": "Clean build and finish, several colors", "c": "ساعات"}, "p1795706672118": {"t": "ساعة رولكس هاي كوبي ⌚", "d": "خامة وتشطيب شيك، متاحة بألوان", "te": "Rolex-Style Watch (High Copy)", "de": "Clean build and finish, several colors", "c": "ساعات"}};
-
-/* Embedded snapshot - used if the live catalog can't be reached */
-const SNAPSHOT = [{"id": "p1795688167629", "price": 150, "imgs": ["catalog/p1795688167629.jpg"], "t": "براسليت كف اليد 🪬", "d": "العين الزرقا اللي بتحمي وبتجمّل", "te": "Hamsa Hand Bracelet", "de": "The blue eye that protects in style", "c": "أساور"}, {"id": "p1795650566984", "price": 250, "imgs": ["catalog/p1795650566984.jpg"], "t": "كومبو الانفنتي ♾️", "d": "سلسلة انفنتي + خاتم «أنتِ» في طقم واحد", "te": "Infinity Combo", "de": "Infinity necklace + 'You' ring in one set", "c": "أطقم"}, {"id": "p1795650523927", "price": 150, "imgs": ["catalog/p1795650523927.jpg"], "t": "طقم الأزوردي 💎", "d": "سلسلة وخاتم بحجر أزوردي لامع", "te": "Azure Set", "de": "Necklace + ring with a sparkling azure stone", "c": "أطقم"}, {"id": "p1795650471028", "price": 100, "imgs": ["catalog/p1795650471028.jpg", "catalog/p1795650455934.jpg"], "t": "خاتم القمر والنجمة 🌙", "d": "سيلفر وجولد، فري سايز على أي إيد", "te": "Moon & Star Ring", "de": "Silver or gold, free size", "c": "خواتم"}, {"id": "p1795650429777", "price": 100, "imgs": ["catalog/p1795650429777.jpg"], "t": "خاتم الوردة 🌸", "d": "وردة حمرا ناعمة تلفت كل النظرات", "te": "Rose Ring", "de": "A soft red rose that turns heads", "c": "خواتم"}, {"id": "p1795650193256", "price": 200, "imgs": ["catalog/p1795650193256.jpg", "catalog/p1795650181507.jpg"], "t": "أساور وايد فخمة ✨", "d": "موديل الكريستال المدور أو الميدالية الكلاسيكية", "te": "Wide Statement Bangles", "de": "Round-crystal or classic-medallion style", "c": "أساور"}, {"id": "p1795650163386", "price": 100, "imgs": ["catalog/p1795650163386.jpg", "catalog/p1795650148373.jpg"], "t": "سلاسل الكريسماس 🎄", "d": "غزالة، رجل ثلج، بابا نويل، أو شجرة", "te": "Christmas Necklaces", "de": "Reindeer, snowman, Santa or tree", "c": "سلاسل"}, {"id": "p1795650011622", "price": 100, "imgs": ["catalog/p1795650011622.jpg"], "t": "سلسلة آية الكرسي المدورة 🤲", "d": "حماية وأناقة، متاحة بـ3 ألوان", "te": "Round Ayat Al-Kursi Necklace", "de": "Protection and elegance in 3 colors", "c": "سلاسل"}, {"id": "p1795649994342", "price": 200, "imgs": ["catalog/p1795649994342.jpg"], "t": "طقم آية الكرسي 💫", "d": "إسوارة + سلسلة بار منقوشة، بـ3 ألوان", "te": "Ayat Al-Kursi Set", "de": "Engraved bracelet + bar necklace, 3 colors", "c": "أطقم"}, {"id": "p1795649972918", "price": 175, "imgs": ["catalog/p1795649972918.jpg"], "t": "سلسلة فالله خير حافظًا ✨", "d": "شكل ومعنى في قطعة واحدة", "te": "'Felah Kheir Hafezan' Necklace", "de": "Meaning and style in one piece", "c": "سلاسل"}, {"id": "p1795649948869", "price": 150, "imgs": ["catalog/p1795649948869.jpg"], "t": "سلسلة القمر والنجوم 🌙", "d": "طبقتين خفيفة وشيك على أي لوك", "te": "Moon & Stars Necklace", "de": "Two light layers for any look", "c": "سلاسل"}, {"id": "p1795649927449", "price": 175, "imgs": ["catalog/p1795649927449.jpg"], "t": "الخاتم الثلاثي 💍", "d": "3 خواتم في 1 بأحجار لامعة", "te": "Triple Ring", "de": "3 rings in 1 with sparkling stones", "c": "خواتم"}, {"id": "p1795649906090", "price": 175, "imgs": ["catalog/p1795649906090.jpg"], "t": "سلسلة باقة الورد 🌷", "d": "وردة عمرها ما تدبل، سيلفر وجولد", "te": "Rose Bouquet Necklace", "de": "A rose that never wilts, silver or gold", "c": "سلاسل"}, {"id": "p1795649886999", "price": 350, "imgs": ["catalog/p1795649886999.jpg"], "t": "كومبو 6 أساور 🔥", "d": "تصاميم مختلفة تلبسيها مع بعض أو لوحدها", "te": "6-Bracelet Combo", "de": "Six gold designs, together or solo", "c": "أساور"}, {"id": "p1795649857543", "price": 250, "imgs": ["catalog/p1795649857543.jpg"], "t": "ساعة رولكس هاي كوبي ⌚", "d": "خامة وتشطيب شيك، متاحة بألوان", "te": "Rolex-Style Watch (High Copy)", "de": "Clean build and finish, several colors", "c": "ساعات"}, {"id": "p1795649823758", "price": 125, "imgs": ["catalog/p1795649823758.jpg"], "t": "سلسلة الغزالة 🦌", "d": "الغزالة التريندي بكل ألوانها", "te": "Deer Necklace", "de": "The trendy deer in every color", "c": "سلاسل"}, {"id": "p1795648620709", "price": 350, "imgs": ["catalog/p1795648620709.jpg"], "t": "الطقم الكامل 👑", "d": "4 قطع بتصميم ورق الشجر اللامع", "te": "Full Leaf Set", "de": "4 pieces with a shiny leaf design", "c": "أطقم"}, {"id": "p1795648429443", "price": 225, "imgs": ["catalog/p1795648429443.jpg"], "t": "سلسلة كف اليد 🪬", "d": "تفاصيل ملونة وضد تغيير اللون", "te": "Hamsa Necklace", "de": "Colorful details, anti-tarnish", "c": "سلاسل"}, {"id": "p1795648320321", "price": 175, "imgs": ["catalog/p1795648320321.jpg"], "t": "انسيال الخمسة 🧿", "d": "جمال وحماية يليق بأي لبس", "te": "Khamsa Tennis Bracelet", "de": "Beauty and protection for any outfit", "c": "أساور"}, {"id": "p1795648286683", "price": 150, "imgs": ["catalog/p1795648286683.jpg"], "t": "سلسلة Sun & Moon ☀️", "d": "الشمس والقمر في قطعة واحدة", "te": "Sun & Moon Necklace", "de": "Sun and moon in one piece", "c": "سلاسل"}, {"id": "p1795648260745", "price": 250, "imgs": ["catalog/p1795648260745.jpg"], "t": "كومبو 4 أساور ✨", "d": "كارتير + حصيرة + تنس + مسمار", "te": "4-Bracelet Combo", "de": "Cartier-style, mesh, tennis + nail", "c": "أطقم"}, {"id": "p1795648187478", "price": 175, "imgs": ["catalog/p1795648187478.jpg"], "t": "سلسلة آية الكرسي 🤲", "d": "نقش واضح وتفاصيل راقية", "te": "Ayat Al-Kursi Necklace", "de": "Clear engraving, refined details", "c": "سلاسل"}, {"id": "p1795648148695", "price": 250, "imgs": ["catalog/p1795648148695.jpg"], "t": "كومبو 3 أساور جولد ✨", "d": "مسمار + تنس + لينك في طقم واحد", "te": "Gold Trio Combo", "de": "Nail + tennis + link in one set", "c": "أطقم"}];
-const FEATURED_IDS = ["p1795650566984", "p1795648620709", "p1795649886999", "p1795648260745"];
-
-let LANG = 'ar';
-let CARDS = SNAPSHOT.slice();
-let cart = [];
-let activeCat = 'all';
-
-const $ = s => document.querySelector(s);
-const T = () => I18N[LANG];
-
-function waLink(msg){ return `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(msg)}`; }
-
-function classify(name){
-  if(/ساع/.test(name)) return "ساعات";
-  if(/كومبو|طقم/.test(name)) return "أطقم";
-  if(/خاتم|خواتم/.test(name)) return "خواتم";
-  if(/اسور|إسور|أسور|انسيال|براسليت/.test(name)) return "أساور";
-  return "سلاسل";
-}
-function deriveTitle(name){
-  let s = name.replace(/https?:\S+/g,'').replace(/عروض وايت فرايداي[\s\S]*$/,'').trim();
-  s = s.split(/\n|،/)[0].trim();
-  return s.length > 42 ? s.slice(0,42)+'…' : s;
-}
-function normKey(name){ return name.replace(/\s+/g,' ').slice(0,30); }
-
-function matOf(name){
-  const g=/gold\s*plated|جولد\s*بليتد/i.test(name), st=/stainless|ستانلس/i.test(name);
-  if(g&&st) return {ar:"الخامة: جولد بليتد + ستانلس ستيل ✨", en:"Material: gold plated + stainless steel ✨"};
-  if(g) return {ar:"الخامة: جولد بليتد ✨", en:"Material: gold plated ✨"};
-  if(st) return {ar:"الخامة: ستانلس ستيل ✨", en:"Material: stainless steel ✨"};
-  return null;
-}
-function groupCatalog(products){
-  const groups = new Map();
-  for(const p of products){
-    const k = normKey(p.name||'');
-    if(!groups.has(k)) groups.set(k, []);
-    groups.get(k).push(p);
-  }
-  const cards = [];
-  for(const members of groups.values()){
-    const canon = members[0];
-    const cur = CURATED[canon.id];
-    cards.push({
-      id: canon.id,
-      price: parseInt(canon.price)||0,
-      imgs: members.map(m=>m.img),
-      t: cur? cur.t : deriveTitle(canon.name||''),
-      d: cur? cur.d : (LANG==='ar' ? 'من تشكيلة M&L ✨' : 'From the M&L collection ✨'),
-      te: cur? cur.te : deriveTitle(canon.name||''),
-      de: cur? cur.de : 'From the M&L collection ✨',
-      c: cur? cur.c : classify(canon.name||''),
-      m: matOf(canon.name||''),
-      men: /رجال/.test(canon.name||'')
-    });
-  }
-  return cards;
-}
-
-async function refreshCatalog(){
-  try{
-    const r = await fetch(CONFIG.catalog, {cache:'no-store'});
-    if(!r.ok) throw 0;
-    const data = await r.json();
-    if(data && Array.isArray(data.products) && data.products.length){
-      CARDS = groupCatalog(data.products);
-      renderAll();
+(function(){
+  var NEW_SHOP = 'https://is.gd/mlacc';
+  var T = {
+    ar: {
+      title: 'M&L | إكسسوارات',
+      kicker: 'المتجر القديم',
+      h1a: 'المتجر ده قفل،',
+      h1b: 'والجديد شغال',
+      sub: 'التشكيلة كلها بقت على الموقع الجديد: المنتجات، الأسعار، والطلب على واتساب.',
+      btn: 'روح للمتجر الجديد',
+      noteA: 'المتجر اتنقل — هنحوّلك على الموقع الجديد تلقائيًا خلال',
+      noteB: 'ثواني',
+      toggle: 'EN',
+      toggleAria: 'Switch to English'
+    },
+    en: {
+      title: 'M&L | Accessories',
+      kicker: 'THE OLD SHOP',
+      h1a: 'This shop is closed,',
+      h1b: 'the new one is open',
+      sub: 'The whole collection now lives on the new site: products, prices and WhatsApp ordering.',
+      btn: 'Go to the new shop',
+      noteA: 'The shop has moved — taking you to the new site in',
+      noteB: 'seconds',
+      toggle: 'ع',
+      toggleAria: 'التبديل للعربية'
     }
-  }catch(e){ /* snapshot stays */ }
-}
+  };
 
-function cardHTML(card, idx, featured){
-  const t = LANG==='ar'? card.t : card.te;
-  const d = LANG==='ar'? card.d : card.de;
-  const imgs = card.imgs.map((im,i)=>`<img src="${CONFIG.imgBase}${im}" alt="${t}" loading="lazy" style="${i? 'display:none;':''}">`).join('');
-  const dots = card.imgs.length>1
-    ? `<div class="dots">${card.imgs.map((_,i)=>`<i class="${i?'':'on'}" data-card="${idx}" data-img="${i}"></i>`).join('')}</div>` : '';
-  const badge = '';
-  return `
-  <div class="card">
-    ${badge}
-    <div class="thumb" data-card="${idx}">${imgs}${dots}</div>
-    <div class="card-body">
-      <p class="card-cat">${T().cats[card.c]||card.c}</p>
-      <h3 class="card-name">${t}</h3>
-      <p class="card-line">${d}</p>
-      <div class="card-foot"><span class="price">${card.price} <small>${T().egp}</small></span></div>
-      <div class="card-actions">
-        <button class="order-btn" data-quick="${idx}">${T().order_wa}</button>
-        <button class="add-btn" data-add="${idx}" aria-label="add">+</button>
-      </div>
-    </div>
-  </div>`;
-}
+  var lang = 'ar';
+  var secsEl = document.getElementById('secs');
+  var btn = document.getElementById('langBtn');
+  var left = 3;
+  var timer;
 
-function renderChips(){
-  const cats = [...new Set(CARDS.map(c=>c.c))];
-  const order = ["سلاسل","خواتم","أساور","أطقم","ساعات"];
-  cats.sort((a,b)=> (order.indexOf(a)+99) - (order.indexOf(b)+99));
-  const chips = ['all', ...cats, 'men'];
-  $('#chips').innerHTML = chips.map(c=>{
-    const label = c==='all' ? T().cat_all : c==='men' ? T().cat_men : (T().cats[c]||c);
-    return `<button class="chip ${activeCat===c?'active':''}" data-cat="${c}">${label}</button>`;
-  }).join('');
-}
+  function apply(l){
+    lang = l;
+    var d = T[l];
+    document.documentElement.lang = l;
+    document.documentElement.dir = (l === 'en' ? 'ltr' : 'rtl');
+    document.title = d.title;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i18n');
+      if (d[k]) nodes[i].textContent = d[k];
+    }
+    btn.textContent = d.toggle;
+    btn.setAttribute('aria-label', d.toggleAria);
+    try { localStorage.setItem('ml_closed_lang', l); } catch (e) {}
+  }
 
-function renderGrid(){
-  const list = activeCat==='all' ? CARDS : activeCat==='men' ? CARDS.filter(c=>c.men) : CARDS.filter(c=>c.c===activeCat);
-  const menEmpty = activeCat==='men' && !list.length;
-  $('#menEmpty').style.display = menEmpty ? '' : 'none';
-  $('#grid').style.display = menEmpty ? 'none' : '';
-  $('#grid').innerHTML = list.map(c=>cardHTML(c, CARDS.indexOf(c), false)).join('');
-}
+  function tick(){
+    left -= 1;
+    secsEl.textContent = String(left > 0 ? left : 0);
+    if (left <= 0) {
+      clearInterval(timer);
+      window.location.replace(NEW_SHOP);
+    }
+  }
 
-function renderFeatured(){
-  const feats = FEATURED_IDS.map(id=>CARDS.find(c=>c.id===id)).filter(Boolean);
-  $('#featGrid').innerHTML = feats.map(c=>cardHTML(c, CARDS.indexOf(c), true)).join('');
-}
-
-function renderBanner(){
-  const txt = LANG==='ar'? CONFIG.bannerAr : CONFIG.bannerEn;
-  $('#bannerTrack').innerHTML = Array(4).fill(`<span>${txt}</span>`).join('');
-}
-
-function renderCart(){
-  const pill = $('#cartPill');
-  if(!cart.length){ pill.classList.remove('show'); return; }
-  const total = cart.reduce((s,i)=>s+CARDS[i].price,0);
-  pill.textContent = T().cart(cart.length, total);
-  pill.classList.add('show');
-}
-
-function renderAll(){
-  renderBanner(); renderChips(); renderFeatured(); renderGrid(); renderCart();
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const k = el.dataset.i18n;
-    if(T()[k] !== undefined) el.textContent = T()[k];
+  btn.addEventListener('click', function(){
+    apply(lang === 'ar' ? 'en' : 'ar');
   });
-  document.documentElement.lang = LANG;
-  document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
-  $('#langBtn').textContent = LANG==='ar' ? 'EN' : 'عربي';
-  $('#heroBot').href = CONFIG.bot;
-  $('#botRow').href = CONFIG.bot;
-  $('#floatBot').href = CONFIG.bot;
-  $('#waRow').href = waLink(LANG==='ar' ? 'السلام عليكم 👋 عندي استفسار' : "Hi 👋 I have a question");
-  const ig = $('#igRow');
-  if(CONFIG.instagram){ ig.style.display=''; ig.href = CONFIG.instagram; } else { ig.style.display='none'; }
-}
 
-document.addEventListener('click', e=>{
-  const chip = e.target.closest('[data-cat]');
-  if(chip){ activeCat = chip.dataset.cat; renderChips(); renderGrid(); return; }
-
-  const quick = e.target.closest('[data-quick]');
-  if(quick){
-    cart.push(+quick.dataset.quick);
-    renderCart();
-    renderCheckout();
-    $('#coErr').classList.remove('show');
-    $('#coModal').classList.add('open');
-    return;
-  }
-
-  const add = e.target.closest('[data-add]');
-  if(add){
-    cart.push(+add.dataset.add);
-    renderCart();
-    const toast = $('#toast');
-    toast.textContent = T().added;
-    toast.classList.add('show');
-    clearTimeout(toast._t); toast._t = setTimeout(()=>toast.classList.remove('show'), 1800);
-    return;
-  }
-
-  const dot = e.target.closest('.dots i');
-  if(dot){
-    const thumb = dot.closest('.thumb');
-    const imgs = thumb.querySelectorAll('img');
-    const target = +dot.dataset.img;
-    imgs.forEach((im,i)=> im.style.display = i===target ? '' : 'none');
-    thumb.querySelectorAll('.dots i').forEach((d,i)=> d.classList.toggle('on', i===target));
-    return;
-  }
-
-  // tap product image -> open product detail view
-  const thumb = e.target.closest('.thumb');
-  if(thumb && !e.target.closest('.dots')){
-    openProduct(+thumb.dataset.card);
-  }
-});
-
-/* ---------- product detail ---------- */
-let pdIdx = null;
-function openProduct(i){
-  pdIdx = i;
-  const c = CARDS[i];
-  const t = LANG==='ar'? c.t : c.te;
-  const d = LANG==='ar'? c.d : c.de;
-  $('#pdImgs').innerHTML = c.imgs.map((im,j)=>`<img src="${CONFIG.imgBase}${im}" alt="${t}" style="${j?'display:none;':''}">`).join('')
-    + (c.imgs.length>1 ? `<div class="pdots">${c.imgs.map((_,j)=>`<i class="${j?'':'on'}" data-pimg="${j}"></i>`).join('')}</div>` : '');
-  $('#pdCat').textContent = T().cats[c.c]||c.c;
-  $('#pdName').textContent = t;
-  $('#pdDesc').textContent = d;
-  const mt=$('#pdMat'); if(c.m){ mt.textContent = LANG==='ar'? c.m.ar : c.m.en; mt.style.display=''; } else { mt.style.display='none'; }
-  $('#pdPrice').innerHTML = `${c.price} <small>${T().egp}</small>`;
-  $('#pdOrder').textContent = T().order_wa;
-  $('#pdModal').classList.add('open');
-}
-$('#pdClose').addEventListener('click', ()=> $('#pdModal').classList.remove('open'));
-$('#pdModal').addEventListener('click', e=>{ if(e.target===e.currentTarget) $('#pdModal').classList.remove('open'); });
-$('#pdOrder').addEventListener('click', ()=>{
-  if(pdIdx===null) return;
-  cart.push(pdIdx);
-  renderCart();
-  $('#pdModal').classList.remove('open');
-  renderCheckout();
-  $('#coErr').classList.remove('show');
-  $('#coModal').classList.add('open');
-});
-$('#pdAdd').addEventListener('click', ()=>{
-  if(pdIdx===null) return;
-  cart.push(pdIdx);
-  renderCart();
-  const toast = $('#toast');
-  toast.textContent = T().added;
-  toast.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(()=>toast.classList.remove('show'), 1800);
-});
-
-// gallery inside product detail: dots + tap to cycle
-document.addEventListener('click', e=>{
-  const pdot = e.target.closest('#pdImgs .pdots i');
-  if(pdot){
-    const gal = $('#pdImgs');
-    const target = +pdot.dataset.pimg;
-    gal.querySelectorAll('img').forEach((im,i)=> im.style.display = i===target ? '' : 'none');
-    gal.querySelectorAll('.pdots i').forEach((dd,i)=> dd.classList.toggle('on', i===target));
-    return;
-  }
-  const pimg = e.target.closest('#pdImgs img');
-  if(pimg){
-    const gal = $('#pdImgs');
-    const imgs = [...gal.querySelectorAll('img')];
-    if(imgs.length<2) return;
-    const cur = imgs.findIndex(im=>im.style.display!=='none');
-    const nxt = (cur+1) % imgs.length;
-    imgs.forEach((im,i)=> im.style.display = i===nxt ? '' : 'none');
-    gal.querySelectorAll('.pdots i').forEach((dd,i)=> dd.classList.toggle('on', i===nxt));
-  }
-});
-
-/* ---------- checkout ---------- */
-let payMethod = 'cod';
-
-function cartSummary(){
-  const counts = {};
-  cart.forEach(i=> counts[i]=(counts[i]||0)+1);
-  const lines = Object.keys(counts).map(i=>{
-    const c = CARDS[i];
-    const t = LANG==='ar'? c.t : c.te;
-    return {text:`• ${t} ×${counts[i]} - ${c.price*counts[i]} ${T().egp}`, amt:c.price*counts[i]};
-  });
-  const sub = lines.reduce((s,l)=>s+l.amt,0);
-  const disc = sub > 500 ? Math.round(sub*0.15) : 0;
-  return {lines, sub, disc, total: sub - disc};
-}
-
-function renderWallets(){
-  $('#walletBox').innerHTML = CONFIG.wallets.map((w,i)=>`
-    <div class="wallet-row">
-      <div><p class="wn">${LANG==='ar'?w.nameAr:w.nameEn}</p><p class="wnum" dir="ltr">${w.num}</p></div>
-      <button class="copy-btn" data-copy="${w.num}">${T().co_copy}</button>
-    </div>`).join('')
-    + `<a class="btn btn-green co-submit" style="text-align:center;" href="${CONFIG.instapayLink}" target="_blank" rel="noopener">${T().co_instapay}</a>`;
-}
-
-$('#cartPill').addEventListener('click', ()=>{
-  if(!cart.length) return;
-  renderCheckout();
-  $('#coErr').classList.remove('show');
-  $('#coModal').classList.add('open');
-});
-
-function renderCheckout(){
-  const counts = {};
-  cart.forEach(i=> counts[i]=(counts[i]||0)+1);
-  const {lines,sub,disc,total} = cartSummary();
-  let rows = Object.keys(counts).map(i=>{
-    const c = CARDS[i];
-    const t = LANG==='ar'? c.t : c.te;
-    return `<div class="co-line">
-      <span class="nm">• ${t}</span>
-      <span class="qty-ctl">
-        <button class="qty-btn" data-dec="${i}" aria-label="less">−</button>
-        <span class="qty-n">${counts[i]}</span>
-        <button class="qty-btn" data-inc="${i}" aria-label="more">+</button>
-      </span>
-      <span class="q">${c.price*counts[i]} ${T().egp}</span>
-    </div>`;
-  }).join('');
-  rows += `<div class="co-line"><span>${T().co_subtotal}</span><span>${sub} ${T().egp}</span></div>`;
-  if(disc>0){
-    rows += `<div class="co-line" style="color:var(--green); font-weight:700;"><span>${T().co_discount} 🎉</span><span>-${disc} ${T().egp}</span></div>`;
-  }
-  rows += `<div class="co-total"><span>${T().co_total}</span><span>${total} ${T().egp}</span></div>`;
-  if(disc===0 && sub>0 && sub<=500){
-    rows += `<p class="hint">${T().co_hint(501-sub)}</p>`;
-  }
-  $('#coItems').innerHTML = rows;
-  renderWallets();
-  $('#walletBox').classList.toggle('show', payMethod==='wallet');
-}
-
-document.addEventListener('click', e=>{
-  const inc = e.target.closest('[data-inc]');
-  const dec = e.target.closest('[data-dec]');
-  if(inc){
-    cart.push(+inc.dataset.inc);
-  }else if(dec){
-    const idx = cart.indexOf(+dec.dataset.dec);
-    if(idx>-1) cart.splice(idx,1);
-  }else return;
-  renderCart();
-  if(!cart.length){ $('#coModal').classList.remove('open'); return; }
-  renderCheckout();
-});
-$('#coClose').addEventListener('click', ()=> $('#coModal').classList.remove('open'));
-$('#coModal').addEventListener('click', e=>{ if(e.target===e.currentTarget) $('#coModal').classList.remove('open'); });
-
-document.querySelectorAll('.pay-opt').forEach(b=> b.addEventListener('click', ()=>{
-  payMethod = b.dataset.pay;
-  document.querySelectorAll('.pay-opt').forEach(x=> x.classList.toggle('sel', x===b));
-  $('#walletBox').classList.toggle('show', payMethod==='wallet');
-}));
-
-document.addEventListener('click', e=>{
-  const cp = e.target.closest('[data-copy]');
-  if(cp){
-    navigator.clipboard && navigator.clipboard.writeText(cp.dataset.copy);
-    cp.textContent = T().co_copied;
-    setTimeout(()=> cp.textContent = T().co_copy, 1500);
-  }
-});
-
-$('#coSubmit').addEventListener('click', ()=>{
-  const name = $('#fName').value.trim();
-  const phone = $('#fPhone').value.trim().replace(/\s/g,'');
-  const addr = $('#fAddr').value.trim();
-  const err = $('#coErr');
-  if(!name || !phone || !addr){ err.textContent = T().co_err_fill; err.classList.add('show'); return; }
-  if(!/^01\d{9}$/.test(phone)){ err.textContent = T().co_err_phone; err.classList.add('show'); return; }
-  err.classList.remove('show');
-  const {lines,sub,disc,total} = cartSummary();
-  const walletNames = CONFIG.wallets.map(w=>`${LANG==='ar'?w.nameAr:w.nameEn} ${w.num}`).join(' / ');
-  const pay = payMethod==='cod' ? T().co_pay_cod : T().co_pay_wallet(walletNames);
-  const msg = T().msg_order(lines.map(l=>l.text).join('\n'), T().totals(sub,disc,total), name, phone, addr, pay);
-  window.open(waLink(msg), '_blank');
-  cart = []; renderCart();
-  $('#coModal').classList.remove('open');
-});
-
-$('#langBtn').addEventListener('click', ()=>{ LANG = LANG==='ar' ? 'en' : 'ar'; renderAll(); });
-$('#shareBtn').addEventListener('click', async ()=>{
-  const url = 'https://is.gd/mlstore';
-  if(navigator.share){
-    try{ await navigator.share({title:'M&L | إكسسوارات', text:T().share_text, url}); }catch(e){}
-  }else{
-    try{
-      await navigator.clipboard.writeText(url);
-      const toast = $('#toast');
-      toast.textContent = T().share_copied;
-      toast.classList.add('show');
-      clearTimeout(toast._t); toast._t = setTimeout(()=>toast.classList.remove('show'), 1800);
-    }catch(e){ window.prompt(url); }
-  }
-});
-$('#burger').addEventListener('click', ()=> $('#mobileMenu').classList.toggle('open'));
-document.querySelectorAll('.mobile-menu a').forEach(a=> a.addEventListener('click', ()=> $('#mobileMenu').classList.remove('open')));
-
-renderAll();
-refreshCatalog();
+  var saved = null;
+  try { saved = localStorage.getItem('ml_closed_lang'); } catch (e) {}
+  apply(saved === 'en' ? 'en' : 'ar');
+  secsEl.textContent = '3';
+  timer = setInterval(tick, 1000);
+})();
 </script>
-<script data-goatcounter="https://ml-accessories.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
