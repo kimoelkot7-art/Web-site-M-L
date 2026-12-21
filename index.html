@@ -35,6 +35,28 @@
         /* storage blocked — the app falls back to Arabic */
       }
     </script>
+    <script>
+      (function () {
+        var offerStart = Date.parse("2026-12-26T18:00:00+02:00");
+        var offerEnd = Date.parse("2026-12-28T18:00:00+02:00");
+        window.mlOfferActive = function (now) {
+          var time = typeof now === "number" ? now : Date.now();
+          return time >= offerStart && time < offerEnd;
+        };
+        window.mlOfferDiscount = function (total, now) {
+          return window.mlOfferActive(now)
+            ? Math.round(total * 0.25)
+            : (total >= 500 ? Math.round(total * 0.15) : 0);
+        };
+        window.mlOfferBanner = function (regularText, now) {
+          if (!window.mlOfferActive(now)) return regularText;
+          return document.documentElement.lang === "en"
+            ? "48-hour offer · 25% off everything · from Sat 26 Dec 6 PM to Mon 28 Dec"
+            : "عرض 48 ساعة · خصم 25% على كل حاجة · من السبت 26 ديسمبر 6 المغرب لحد الاثنين 28 ديسمبر";
+        };
+      })();
+    </script>
+    <script data-goatcounter="https://ml-accessories.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     <script type="module" crossorigin src="./assets/index-D1ky6Q50.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DjYDaNf8.css">
   </head>
