@@ -45,8 +45,23 @@
         };
         window.mlOfferDiscount = function (total, now) {
           return window.mlOfferActive(now)
-            ? Math.round(total * 0.25)
+            ? Math.round(total * 25) / 100
             : (total >= 500 ? Math.round(total * 0.15) : 0);
+        };
+        window.mlPrice = function (value) {
+          var n = Math.round(value * 100) / 100;
+          return n % 1 === 0 ? String(n) : n.toFixed(2);
+        };
+        window.mlUnit = function (price, now) {
+          if (!window.mlOfferActive(now)) return price;
+          return Math.round(price * 75) / 100;
+        };
+        window.mlOfferIds = ['p1795710000021', 'p1795710000022', 'p1795710000023'];
+        window.mlOfferItems = function (list) {
+          return window.mlOfferIds.map(function (id) {
+            for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+            return null;
+          }).filter(Boolean);
         };
         window.mlOfferPct = function (now) {
           return window.mlOfferActive(now) ? 25 : 15;
@@ -59,8 +74,26 @@
         };
       })();
     </script>
-    <script data-goatcounter="https://ml-accessories.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-    <script type="module" crossorigin src="./assets/index-D1ky6Q50b.js"></script>
+    <script>
+      (function () {
+        var wa = /wa[.]me|api[.]whatsapp[.]com/;
+        var send = function (url) {
+          try {
+            if (typeof url === "string" && wa.test(url) && window.goatcounter && window.goatcounter.count) {
+              window.goatcounter.count({ path: "order-click", title: "Order click", event: true });
+            }
+          } catch (e) {}
+        };
+        var open = window.open;
+        window.open = function (url) { send(url); return open.apply(window, arguments); };
+        document.addEventListener("click", function (e) {
+          var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+          if (a) send(a.getAttribute("href"));
+        }, true);
+      })();
+    </script>
+    <script data-goatcounter="https://mlstore.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script type="module" crossorigin src="./assets/index-D1ky6Q50c.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DjYDaNf8.css">
   </head>
   <body>
