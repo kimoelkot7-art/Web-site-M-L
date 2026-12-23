@@ -52,7 +52,7 @@
         window.mlOfferDiscount = function (total, now) {
           return window.mlOfferActive(now)
             ? Math.round(total * 25) / 100
-            : (total >= 500 ? Math.round(total * 0.15) : 0);
+            : (total >= 500 ? Math.round(total * 15) / 100 : 0);
         };
         window.mlPrice = function (value) {
           var n = Math.round(value * 100) / 100;
@@ -98,8 +98,142 @@
         }, true);
       })();
     </script>
+    <script>
+      /* Order hand-off: show the order message on the page first, then let the customer send it.
+         No popup, no cart clearing until the customer confirms. */
+      (function () {
+        var WA_NUMBER = "201148434241";
+        var WA_LOCAL = "01148434241";
+        function waUrl(msg) {
+          return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+        }
+        function buildPanel(msg, onDone) {
+          var en = document.documentElement.lang === "en";
+          var T = en
+            ? { title: "Your order is ready ✅",
+                sub: "This is the order message. Send it on WhatsApp — nothing is sent until you press Send there.",
+                copy: "Copy the message", copied: "Copied ✅",
+                wa: "Open WhatsApp", tel: "Call " + WA_LOCAL,
+                sent: "I sent the order ✅", back: "Back",
+                note: "If WhatsApp does not open, the message above is the order. Copy it and send it to " + WA_LOCAL + "." }
+            : { title: "الأوردر جاهز ✅",
+                sub: "دي رسالة الأوردر. ابعتها على واتساب — مفيش حاجة بتتبعت غير لما تدوس إرسال عندك.",
+                copy: "انسخ الرسالة", copied: "اتنسخ ✅",
+                wa: "افتح واتساب", tel: "اتصل " + WA_LOCAL,
+                sent: "أرسلت الطلب ✅", back: "رجوع",
+                note: "لو واتساب مش بيفتح، الرسالة اللي فوق هي الأوردر — انسخها وابعتها على " + WA_LOCAL + "." };
+          var wrap = document.createElement("div");
+          wrap.id = "ml-order-panel";
+          wrap.setAttribute("role", "dialog");
+          wrap.setAttribute("aria-modal", "true");
+          wrap.setAttribute("aria-label", T.title);
+          wrap.style.cssText = "position:fixed;inset:0;z-index:200;background:rgba(9,7,13,.95);display:flex;align-items:flex-end;justify-content:center;padding:12px;overflow-y:auto";
+          var card = document.createElement("div");
+          card.style.cssText = "width:100%;max-width:520px;background:#16131c;border:1px solid #3a3140;border-radius:18px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.65)";
+          var title = document.createElement("p");
+          title.textContent = T.title;
+          title.style.cssText = "margin:0 0 4px;font-weight:800;font-size:1.05rem;color:#e3c169;text-align:center";
+          var sub = document.createElement("p");
+          sub.textContent = T.sub;
+          sub.style.cssText = "margin:0 0 10px;font-size:.78rem;color:#b9b2c4;text-align:center;line-height:1.6";
+          var pre = document.createElement("pre");
+          pre.id = "ml-order-text";
+          pre.setAttribute("dir", "auto");
+          pre.textContent = msg;
+          pre.style.cssText = "margin:0;padding:12px;border-radius:12px;background:#0d0b12;border:1px solid #3a3140;color:#f2ece0;font-family:inherit;font-size:.82rem;line-height:1.85;white-space:pre-wrap;word-break:break-word;max-height:40vh;overflow:auto;-webkit-user-select:text;user-select:text";
+          var row = document.createElement("div");
+          row.style.cssText = "display:flex;gap:8px;margin-top:10px";
+          var copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.id = "ml-order-copy";
+          copyBtn.textContent = T.copy;
+          copyBtn.style.cssText = "flex:1;padding:12px;border-radius:12px;border:1px solid #d9b45b;background:transparent;color:#e3c169;font-weight:700;font-size:.85rem;cursor:pointer";
+          var waBtn = document.createElement("a");
+          waBtn.id = "ml-order-wa";
+          waBtn.href = waUrl(msg);
+          waBtn.textContent = T.wa;
+          waBtn.style.cssText = "flex:1;padding:12px;border-radius:12px;background:#25d366;color:#062b16;font-weight:800;font-size:.85rem;text-align:center;text-decoration:none";
+          row.appendChild(copyBtn);
+          row.appendChild(waBtn);
+          var row2 = document.createElement("div");
+          row2.style.cssText = "display:flex;gap:8px;margin-top:8px";
+          var tel = document.createElement("a");
+          tel.id = "ml-order-tel";
+          tel.href = "tel:+" + WA_NUMBER;
+          tel.textContent = T.tel;
+          tel.style.cssText = "flex:1;padding:12px;border-radius:12px;border:1px solid #3a3140;color:#f2ece0;font-weight:700;font-size:.82rem;text-align:center;text-decoration:none;background:#1d1a24";
+          var sentBtn = document.createElement("button");
+          sentBtn.type = "button";
+          sentBtn.id = "ml-order-sent";
+          sentBtn.textContent = T.sent;
+          sentBtn.style.cssText = "flex:1;padding:12px;border-radius:12px;border:0;background:#5ee08a;color:#06240f;font-weight:800;font-size:.85rem;cursor:pointer";
+          row2.appendChild(tel);
+          row2.appendChild(sentBtn);
+          var note = document.createElement("p");
+          note.textContent = T.note;
+          note.style.cssText = "margin:10px 0 0;font-size:.72rem;color:#9d95a9;text-align:center;line-height:1.6";
+          var back = document.createElement("button");
+          back.type = "button";
+          back.id = "ml-order-back";
+          back.textContent = T.back;
+          back.style.cssText = "display:block;margin:8px auto 0;padding:8px 14px;border:0;background:transparent;color:#9d95a9;font-size:.8rem;cursor:pointer";
+          var copied = function () {
+            copyBtn.textContent = T.copied;
+            setTimeout(function () { copyBtn.textContent = T.copy; }, 1800);
+          };
+          copyBtn.onclick = function () {
+            var legacy = function () {
+              try {
+                var ta = document.createElement("textarea");
+                ta.value = msg;
+                ta.style.cssText = "position:fixed;top:-2000px;opacity:0";
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+                copied();
+              } catch (e) {}
+            };
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(msg).then(copied, legacy);
+              } else {
+                legacy();
+              }
+            } catch (e) {
+              legacy();
+            }
+          };
+          sentBtn.onclick = function () {
+            try { if (typeof onDone === "function") onDone(); } catch (e) {}
+            try { localStorage.removeItem("ml_cart"); } catch (e) {}
+            wrap.remove();
+          };
+          back.onclick = function () { wrap.remove(); };
+          card.appendChild(title);
+          card.appendChild(sub);
+          card.appendChild(pre);
+          card.appendChild(row);
+          card.appendChild(row2);
+          card.appendChild(note);
+          card.appendChild(back);
+          wrap.appendChild(card);
+          return wrap;
+        }
+        window.mlOrder = function (msg, onDone) {
+          try {
+            var old = document.getElementById("ml-order-panel");
+            if (old) old.remove();
+            document.body.appendChild(buildPanel(String(msg || ""), onDone));
+          } catch (e) {
+            /* never lose the order: if the panel cannot render, open WhatsApp directly and keep the cart */
+            try { window.location.href = waUrl(String(msg || "")); } catch (e2) {}
+          }
+        };
+      })();
+    </script>
     <script data-goatcounter="https://mlstore.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-    <script type="module" crossorigin src="./assets/index-D1ky6Q50j%20(3).js"></script>
+    <script type="module" crossorigin src="./assets/index-mlfix1.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DjYDaNf8.css">
   </head>
   <body>
