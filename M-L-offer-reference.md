@@ -78,3 +78,19 @@ Bot (`ml-assistant/bot/index.html`):
 ## 7. Known, deliberately untouched
 - The bot calls the model straight from the page, so the model key ships to the browser. Closing that properly needs a server-side proxy; not done yet.
 - The offer section heading «عرض الـ 48 ساعة» stays on the page after the close, with «الأسعار الأساسية» under it. If the section should disappear entirely after Monday, that is a copy decision for Kimo.
+
+## 8. Fire collection added 27 Dec 2026 (27 hand chains at 99 EGP, outside the offer)
+
+Added on the morning of Sun 27 Dec for the 12:00 Cairo launch. These pieces are **outside the 48-hour offer on purpose**: 99 EGP is the final price, the cart and the order message must show 99 with no discount taken, and the bot must quote 99.
+
+- Products: `p1795710000101` … `p1795710000128` (27 products; `p1795710000113` has a second photo `p1795710000113b.webp`). All in `catalog/` as webp. Each object in `index.html`'s bundle carries `fire:!0`.
+- Prices: 99 each. They are **not** in `mlPriceRevert` and must never be.
+- Own section: the bundle renders `<section id="collection">` («تشكيلة الأساور الجديدة» / "New bracelet collection") between the 48-hour offer section and the combos section. The 27 are filtered **out** of the main products grid (`y.filter(...&&!e.fire)`), so the 48 existing products are unchanged.
+- Discount exemption (three places, all additive):
+  1. `index.html` → `window.mlUnit(price, now, fire)` returns `price` untouched when `fire` is set; the three call sites pass `e.fire`.
+  2. Cart drawer: `C=window.mlOfferDiscount(<sum of non-fire items only>)`.
+  3. Checkout: `y=window.mlOfferDiscount(<sum of non-fire items only>)`, so the order message prints `الإجمالي` only (the `totals` helper drops the discount line when the discount is 0).
+  Struck-through base prices and the 500-EGP basket hint are suppressed for `fire` pieces.
+- Verified on 27 Dec before deploy (local render + headless Chrome): fire-only cart = 198 for two pieces with no discount line; mixed cart (99 + 300) = 399 − 75 = 324; regular 300 → 225 unchanged.
+- Bot (`ml-assistant/bot`): 27 new entries in `catalog.json` with `"final": true` and price 99; `catalogText()` appends «(سعر نهائي — مفيش عليه أي خصم)»; SYSTEM has a paragraph saying the 99 pieces are outside the 25% offer. Price range line updated to 99–750.
+- Rollback: drop the `fire` objects from the products array, the `id="collection"` section, the three discount-exemption edits, and the 27 catalog.json entries + the bot paragraph. The 28 images can stay in `catalog/` harmlessly.

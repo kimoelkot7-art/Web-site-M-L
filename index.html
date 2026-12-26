@@ -58,7 +58,8 @@
           var n = Math.round(value * 100) / 100;
           return n % 1 === 0 ? String(n) : n.toFixed(2);
         };
-        window.mlUnit = function (price, now) {
+        window.mlUnit = function (price, now, fire) {
+          if (fire) return price;
           if (!window.mlOfferActive(now)) return price;
           return Math.round(price * 75) / 100;
         };
