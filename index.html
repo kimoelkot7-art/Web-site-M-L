@@ -254,7 +254,7 @@
           if (!section) return;
           var heading = section.querySelector("h2");
           if (!heading) return;
-          var label = document.documentElement.lang === "en" ? "Base prices" : "الأسعار الأساسية";
+          var label = document.documentElement.lang === "en" ? "Base prices" : "الأكثر طلبًا";
           if (heading.textContent !== label) heading.textContent = label;
           if (section.getAttribute("aria-label") !== label) section.setAttribute("aria-label", label);
           var subtitle = heading.nextElementSibling;
