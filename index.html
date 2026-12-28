@@ -239,5 +239,28 @@
   </head>
   <body>
     <div id="root"></div>
-  </body>
+      <script>
+      (function () {
+        var root = document.getElementById("root");
+        if (!root) return;
+        function updateOfferHeading() {
+          if (!window.mlOfferEnd || Date.now() < window.mlOfferEnd) return;
+          var sections = root.querySelectorAll("section[aria-label]");
+          var section = Array.prototype.find.call(sections, function (item) {
+            return /48/.test(item.getAttribute("aria-label") || "");
+          });
+          if (!section) return;
+          var heading = section.querySelector("h2");
+          if (!heading) return;
+          var label = document.documentElement.lang === "en" ? "Base prices" : "الأسعار الأساسية";
+          if (heading.textContent !== label) heading.textContent = label;
+          if (section.getAttribute("aria-label") !== label) section.setAttribute("aria-label", label);
+          var subtitle = heading.nextElementSibling;
+          if (subtitle && subtitle.tagName === "P" && subtitle.textContent.trim() === label) subtitle.remove();
+        }
+        new MutationObserver(updateOfferHeading).observe(root, { childList: true, subtree: true });
+        updateOfferHeading();
+      })();
+    </script>
+</body>
 </html>
