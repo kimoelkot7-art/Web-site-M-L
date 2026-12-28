@@ -38,6 +38,15 @@ The four featured pieces were not raised for the offer: تشكيلة السلا�
 
 **Important:** the raises do NOT revert by themselves. At 6 PM Monday the 25% simply stops being applied, so every raised product jumps back UP to its raised base (e.g. the name box goes 562.50 → 750). If Kimo wants the old prices back after the offer, that is a separate price edit using the table above. This is the one decision that needs him before Monday.
 
+### 2b. Applied 28 Dec 2026, evening Cairo (Kimo's decision, Telegram 290981400 + 290984786)
+The handover was done as a catalogue edit, not a revert:
+- بوكس هدية رجالي بالاسم (p040): 750 -> **700**
+- بوكس هدية رجالي أسود (p038) and سيلفر (p039): 700 -> **500** each
+- The other 17 raised pieces: back to the original base in the table above (p025 350, p042 350, p027 350, p041 300, p002 250, p003 250, p005 250, p014 250, p016 250, p031 250, p033 250, p037 250, p034 225, p035 225, p011 200, p020 200, p045 200).
+- Unchanged: the four featured pieces (200/250/200/300), the 27 bracelets (99), the 15%-over-500 banner.
+- Bot: `bot/catalog.json` prices for the same 20 ids, the men's-box price line, and the price range in `bot/index.html` (now 99-700).
+- `mlPriceRevert` in `index.html` is now only the pre-raise record; it still matches the 17, not the three boxes.
+
 ## 3. What happens on its own at 6:00 PM Monday (no action needed)
 - Product cards: struck prices and «عرض 48 ساعة» badges disappear; base prices show.
 - Cart and checkout: the 25% line is replaced by the usual 15% off baskets of 500+; the label reads 15%.
