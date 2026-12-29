@@ -258,7 +258,7 @@
           if (heading.textContent !== label) heading.textContent = label;
           if (section.getAttribute("aria-label") !== label) section.setAttribute("aria-label", label);
           var subtitle = heading.nextElementSibling;
-          if (subtitle && subtitle.tagName === "P" && (subtitle.textContent.trim() === label || subtitle.textContent.trim() === "الأسعار الأساسية")) subtitle.remove();
+          if (subtitle && subtitle.tagName === "P" && (subtitle.textContent.trim() === label || subtitle.textContent.trim() === "الأسعار الأساسية" || subtitle.textContent.trim() === "Base prices")) subtitle.remove();
         }
         new MutationObserver(updateOfferHeading).observe(root, { childList: true, subtree: true });
         updateOfferHeading();
